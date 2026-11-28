@@ -1,16 +1,20 @@
-# React + Vite
+# orryana.com – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js (App Router) + React 19 + strict TypeScript + Tailwind CSS v4.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command             | Purpose                                 |
+| ------------------- | --------------------------------------- |
+| `npm run dev`       | Start the dev server on `localhost:3001` |
+| `npm run build`     | Production build                        |
+| `npm run start`     | Serve the production build on `localhost:3001` |
+| `npm run lint`      | ESLint (Next.js core-web-vitals + TS)   |
+| `npm run typecheck` | Generate route types and run `tsc`      |
 
-## React Compiler
+## Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/app` – routes, layouts, global styles and brand tokens (`globals.css`)
+- `src/components` – UI components (client islands marked with `"use client"`)
+- `src/lib` – pure calculation and formatting helpers
+- `src/content` – temporary typed content until Sanity is connected
