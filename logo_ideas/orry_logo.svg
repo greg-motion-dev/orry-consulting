@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1489 260" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-miterlimit:1.5;">
+    <g transform="matrix(1,0,0,1,-5587,-1670.782403)">
+        <g id="LOGO_ORRY" transform="matrix(1.2235,0,0,0.440678,-953.833196,1208.070539)">
+            <rect x="5346" y="1050" width="1217" height="590" style="fill:none;"/>
+            <g id="LOGO-1" serif:id="LOGO 1" transform="matrix(0.817327,0,0,2.269231,3049.07602,35.765436)">
+                <g transform="matrix(1,0,0,1,-1,21)">
+                    <path d="M2837,613C2837,613 2938.71,511.32 3056,613C3034.745,654.108 3001.339,676.979 2947,681C2890.155,676.606 2856.585,650.265 2837,613Z" style="fill:url(#_Linear1);stroke:rgb(11,107,115);stroke-width:4.17px;"/>
+                </g>
+                <path d="M2836,634C2886.365,665.487 2929.27,648.01 2966,590C2988.194,551.238 3019.734,532.035 3059,529L3064,546C3076.4,633.66 3038.085,676.337 2990,693C2934.703,715.632 2862.232,690.445 2836,634Z" style="fill:url(#_Linear2);stroke:rgb(11,107,115);stroke-width:4.17px;stroke-linecap:square;stroke-linejoin:round;"/>
+                <g transform="matrix(0.583253,0,0,0.583253,2521.759413,121.851617)">
+                    <g transform="matrix(594.715746,0,0,594.715746,3041.330552,991)">
+                    </g>
+                    <text x="490px" y="991px" style="font-family:'ElmsSans-Thin', 'Elms Sans';font-weight:100;font-size:594.716px;fill:rgb(11,107,115);">ORRY<tspan x="1948.243px " y="991px ">A</tspan>NA</text>
+                </g>
+                <g transform="matrix(0.583253,0,0,0.583253,2521.759413,121.998788)">
+                    <g transform="matrix(594.715746,0,0,594.715746,963.393734,991)">
+                    </g>
+                    <text x="490px" y="991px" style="font-family:'ElmsSans-Thin', 'Elms Sans';font-weight:100;font-size:594.716px;fill:rgb(11,107,115);">O</text>
+                </g>
+            </g>
+        </g>
+    </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(18,107,-107,18,2936,525.166247)"><stop offset="0" style="stop-color:rgb(11,107,115);stop-opacity:1"/><stop offset="0.45" style="stop-color:rgb(82,150,156);stop-opacity:0.71"/><stop offset="1" style="stop-color:white;stop-opacity:0"/></linearGradient>
+        <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-72,-153,153,-72,3039,682)"><stop offset="0" style="stop-color:white;stop-opacity:0"/><stop offset="1" style="stop-color:rgb(11,107,115);stop-opacity:1"/></linearGradient>
+    </defs>
+</svg>
