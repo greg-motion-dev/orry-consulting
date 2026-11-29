@@ -1,10 +1,11 @@
 import { BudgetCalculator } from "@/components/budget-calculator/BudgetCalculator";
 import { FaqAccordion } from "@/components/faq/FaqAccordion";
+import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
 import { PLACEHOLDER_FAQS } from "@/content/faq-placeholder";
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-16 px-4 py-12 sm:px-6">
+    <div className={`${PAGE_CONTAINER_CLASS} flex flex-col gap-16 py-12`}>
       <section>
         <h1 className="text-4xl font-bold">Hero Section</h1>
       </section>
@@ -20,6 +21,6 @@ export default function HomePage() {
         </h2>
         <FaqAccordion items={PLACEHOLDER_FAQS} />
       </section>
-    </main>
+    </div>
   );
 }
