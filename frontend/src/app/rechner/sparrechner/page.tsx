@@ -12,11 +12,6 @@ export default function SavingsGoalCalculatorPage() {
   return (
     <CalculatorPage
       mode="savingsGoal"
-      heading={
-        <>
-          Sparrechner: <span className="text-brand-cyan">Sparziel</span>
-        </>
-      }
       intro="Du hast ein Ziel vor Augen? Gib deinen Zielbetrag und deine Laufzeit ein und erfahre, welche monatliche Sparrate du dafür brauchst."
     />
   );

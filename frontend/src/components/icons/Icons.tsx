@@ -48,6 +48,14 @@ export function TikTokIcon(props: IconProps) {
   );
 }
 
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </StrokeIcon>
+  );
+}
+
 export function ChevronRightIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>
