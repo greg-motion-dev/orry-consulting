@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import {
   ChevronRightIcon,
   HeartIcon,
@@ -21,6 +22,14 @@ const SOCIAL_ICONS: Record<SocialPlatform, ComponentType<SVGProps<SVGSVGElement>
 
 const FOCUS_RING_CLASS =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+
+const FOOTER_ENTRY_CLASS = `group flex cursor-pointer items-center justify-between gap-8 rounded-sm py-1 text-white/80 transition-colors hover:text-white ${FOCUS_RING_CLASS}`;
+
+function FooterChevron() {
+  return (
+    <ChevronRightIcon className="size-4 shrink-0 text-brand-coral transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+  );
+}
 
 export function SiteFooter() {
   const currentYear = new Date().getFullYear();
@@ -57,15 +66,19 @@ export function SiteFooter() {
                 <h2 className="font-heading text-xl font-medium text-white/90">{column.title}</h2>
                 <span aria-hidden="true" className="mt-3 block h-0.5 w-8 rounded-full bg-brand-coral" />
                 <ul className="mt-6 inline-flex flex-col gap-3">
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className={`group flex items-center justify-between gap-8 rounded-sm py-1 text-white/80 transition-colors hover:text-white ${FOCUS_RING_CLASS}`}
-                      >
-                        {link.label}
-                        <ChevronRightIcon className="size-4 shrink-0 text-brand-coral transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
-                      </Link>
+                  {column.entries.map((entry) => (
+                    <li key={entry.label}>
+                      {entry.type === "link" ? (
+                        <Link href={entry.href} className={FOOTER_ENTRY_CLASS}>
+                          {entry.label}
+                          <FooterChevron />
+                        </Link>
+                      ) : (
+                        <CookieSettingsButton className={`${FOOTER_ENTRY_CLASS} w-full text-left`}>
+                          {entry.label}
+                          <FooterChevron />
+                        </CookieSettingsButton>
+                      )}
                     </li>
                   ))}
                 </ul>

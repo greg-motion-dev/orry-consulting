@@ -3,9 +3,13 @@ export interface NavLink {
   href: string;
 }
 
+export type FooterEntry =
+  | ({ type: "link" } & NavLink)
+  | { type: "cookieSettings"; label: string };
+
 export interface FooterColumn {
   title: string;
-  links: readonly NavLink[];
+  entries: readonly FooterEntry[];
 }
 
 export type SocialPlatform = "tiktok" | "youtube" | "instagram";
@@ -31,26 +35,27 @@ export const STARTER_GUIDE_LINK: NavLink = {
 export const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
     title: "Entdecken",
-    links: [
-      { label: "Wissen", href: "/wissen" },
-      { label: "Rechner", href: "/rechner" },
-      { label: "Vergleiche", href: "/vergleich/depot" },
-      { label: "Über mich", href: "/#ueber-mich" },
+    entries: [
+      { type: "link", label: "Wissen", href: "/wissen" },
+      { type: "link", label: "Rechner", href: "/rechner" },
+      { type: "link", label: "Vergleiche", href: "/vergleich/depot" },
+      { type: "link", label: "Über mich", href: "/#ueber-mich" },
     ],
   },
   {
     title: "Mehr für dich",
-    links: [
-      { label: "Starter Guide", href: "/starter-guide" },
-      { label: "Newsletter", href: "/#newsletter" },
-      { label: "Kontakt", href: "/kontakt" },
+    entries: [
+      { type: "link", label: "Starter Guide", href: "/starter-guide" },
+      { type: "link", label: "Newsletter", href: "/#newsletter" },
+      { type: "link", label: "Kontakt", href: "/kontakt" },
     ],
   },
   {
     title: "Rechtliches",
-    links: [
-      { label: "Datenschutz", href: "/datenschutz" },
-      { label: "Impressum", href: "/impressum" },
+    entries: [
+      { type: "link", label: "Datenschutz", href: "/datenschutz" },
+      { type: "link", label: "Impressum", href: "/impressum" },
+      { type: "cookieSettings", label: "Cookie-Einstellungen" },
     ],
   },
 ];
