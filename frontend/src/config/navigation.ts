@@ -1,6 +1,16 @@
+import { CALCULATOR_MODES } from "@/config/calculator";
+
 export interface NavLink {
   label: string;
   href: string;
+}
+
+export interface NavSubLink extends NavLink {
+  description: string;
+}
+
+export interface MainNavLink extends NavLink {
+  children?: readonly NavSubLink[];
 }
 
 export type FooterEntry =
@@ -20,9 +30,24 @@ export interface SocialLink {
   href: string;
 }
 
-export const MAIN_NAV_LINKS: readonly NavLink[] = [
+export const MAIN_NAV_LINKS: readonly MainNavLink[] = [
   { label: "Wissen", href: "/wissen" },
-  { label: "Rechner", href: "/rechner" },
+  {
+    label: "Rechner",
+    href: "/rechner",
+    children: [
+      {
+        label: CALCULATOR_MODES.compound.title,
+        href: CALCULATOR_MODES.compound.path,
+        description: "So wächst dein Vermögen mit Zinseszins",
+      },
+      {
+        label: CALCULATOR_MODES.savingsGoal.title,
+        href: CALCULATOR_MODES.savingsGoal.path,
+        description: "So viel musst du für dein Ziel sparen",
+      },
+    ],
+  },
   { label: "Vergleich", href: "/vergleich/depot" },
   { label: "Über mich", href: "/#ueber-mich" },
 ];

@@ -12,11 +12,6 @@ export default function CompoundInterestCalculatorPage() {
   return (
     <CalculatorPage
       mode="compound"
-      heading={
-        <>
-          Zinseszinsrechner: <span className="text-brand-cyan">Vermögen</span>
-        </>
-      }
       intro="Finde heraus, wie dein Geld mit Zinseszins wächst. Verändere Startkapital, Sparrate, Laufzeit und Rendite und sieh sofort, wie viel davon Zinserträge sind – und was dein Vermögen nach Inflation heute wert wäre."
     />
   );

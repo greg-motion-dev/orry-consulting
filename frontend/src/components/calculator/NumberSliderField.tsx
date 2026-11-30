@@ -88,7 +88,7 @@ export function NumberSliderField({ field, value, onChange }: NumberSliderFieldP
             onBlur={handleTextBlur}
             onKeyDown={handleTextKeyDown}
             {...(config.hint ? { "aria-describedby": hintId } : {})}
-            className={`w-32 rounded-xl border border-surface-subtle bg-canvas py-2 pl-3 text-right font-medium tabular-nums text-ink transition-colors focus:border-brand-cyan focus:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan/30 ${
+            className={`w-32 rounded-xl border-2 border-ink-muted/70 bg-surface py-2 pl-3 text-right font-medium tabular-nums text-ink transition-colors hover:border-brand-cyan focus:border-brand-cyan focus:outline-none focus-visible:ring-3 focus-visible:ring-brand-cyan/25 ${
               config.unit === "Jahre" ? "pr-14" : "pr-8"
             }`}
           />
