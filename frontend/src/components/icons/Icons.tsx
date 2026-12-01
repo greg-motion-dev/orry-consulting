@@ -83,6 +83,23 @@ export function GrowthChartIcon(props: IconProps) {
   );
 }
 
+export function ClockIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </StrokeIcon>
+  );
+}
+
+export function StarIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="m12 3.5 2.6 5.3 5.85.85-4.23 4.12 1 5.83L12 16.85 6.78 19.6l1-5.83-4.23-4.12 5.85-.85L12 3.5Z" />
+    </StrokeIcon>
+  );
+}
+
 export function PercentIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>

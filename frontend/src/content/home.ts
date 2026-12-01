@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import etfTilesImage from "@/assets/images/articles/etf-tiles.jpg";
 import tradingAppChartImage from "@/assets/images/articles/trading-app-chart.jpg";
 import tradingAppFtseImage from "@/assets/images/articles/trading-app-ftse.jpg";
+import aboutPortrait from "@/assets/images/portraits/about.jpeg";
 import heroPortrait from "@/assets/images/portraits/hero.jpeg";
 import { CALCULATOR_MODES } from "@/config/calculator";
 
@@ -139,4 +140,61 @@ export const RATGEBER_CONTENT: RatgeberContent = {
     },
   ],
   allArticlesCta: { label: "Alle Artikel", href: "/wissen" },
+};
+
+export type AboutPillarIcon = "heart" | "clock" | "star";
+
+export interface AboutPillar {
+  icon: AboutPillarIcon;
+  title: string;
+  text: string;
+}
+
+export interface AboutContent {
+  heading: SectionHeadingContent;
+  intro: string;
+  pillars: readonly AboutPillar[];
+  portrait: StaticImageData;
+  portraitAlt: string;
+}
+
+export const ABOUT_CONTENT: AboutContent = {
+  heading: { prefix: "Über mich", highlight: "Orryana", tone: "coral" },
+  intro:
+    "Ich bin Investorin, Content Creatorin und ehemalige Anfängerin. Mein Ziel: Finanzwissen einfach, ehrlich und ohne Druck zugänglich machen.",
+  pillars: [
+    {
+      icon: "heart",
+      title: "Ehrlich statt kompliziert",
+      text: "Ich erkläre Finanzthemen verständlich, ohne unbekannte Akronyme und ohne leere Versprechen.",
+    },
+    {
+      icon: "clock",
+      title: "Dein Tempo zählt",
+      text: "Dein finanzieller Weg ist einzigartig. Ich begleite dich Schritt für Schritt – nach deinem Tempo.",
+    },
+    {
+      icon: "star",
+      title: "Praxis vor Theorie",
+      text: "Erprobte Strategien und Beispiele aus dem echten Leben – für Ergebnisse, die du wirklich umsetzen kannst.",
+    },
+  ],
+  portrait: aboutPortrait,
+  portraitAlt: "Porträt von Orryana im Profil mit großen kupferfarbenen Creolen",
+};
+
+export interface TikTokContent {
+  title: string;
+  intro: string;
+  username: string;
+  profileUrl: string;
+  moreVideosLabel: string;
+}
+
+export const TIKTOK_CONTENT: TikTokContent = {
+  title: "Orryana auf TikTok",
+  intro: "Kurze Videos rund um ETFs, Aktien und deinen Weg zum eigenen Depot – ehrlich erklärt und direkt aus meinem Alltag.",
+  username: "orryana",
+  profileUrl: "https://www.tiktok.com/@orryana",
+  moreVideosLabel: "Mehr Videos",
 };
