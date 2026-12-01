@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroBackdrop } from "@/components/home/HeroBackdrop";
 import { HeroBadgeLink } from "@/components/home/HeroBadgeLink";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
+import { GrowthCurveBackdrop } from "@/components/sections/GrowthCurveBackdrop";
 import { HERO_CONTENT } from "@/content/home";
 
 const CTA_BASE_CLASS =
@@ -13,7 +13,7 @@ export function HeroSection() {
 
   return (
     <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden">
-      <HeroBackdrop />
+      <GrowthCurveBackdrop idPrefix="hero" className="h-[38%] sm:h-[50%] lg:h-[88%]" />
       <div
         className={`${PAGE_CONTAINER_CLASS} grid items-center gap-14 pt-10 pb-20 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-28 lg:pt-20 lg:pb-32 xl:gap-x-32 2xl:gap-x-40 3xl:gap-x-56 3xl:pt-28 3xl:pb-40`}
       >

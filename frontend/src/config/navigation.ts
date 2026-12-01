@@ -86,7 +86,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
 ];
 
 export const SOCIAL_LINKS: readonly SocialLink[] = [
-  { platform: "tiktok", label: "Orryana auf TikTok", href: "#" },
+  { platform: "tiktok", label: "Orryana auf TikTok", href: "https://www.tiktok.com/@orryana" },
   { platform: "youtube", label: "Orryana auf YouTube", href: "#" },
   { platform: "instagram", label: "Orryana auf Instagram", href: "#" },
 ];
