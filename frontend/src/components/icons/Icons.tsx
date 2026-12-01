@@ -48,6 +48,41 @@ export function TikTokIcon(props: IconProps) {
   );
 }
 
+export function PiggyBankIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M19.5 12c0-3.3-3-5.75-6.75-5.75H11.4C10.5 5.4 9.2 4.75 7.75 4.75v2.9C6.6 8.3 5.75 9.3 5.35 10.5H3.75v3.5h1.6c.45 1.2 1.3 2.25 2.4 2.95v2.3h3v-1.5h3.5v1.5h3v-2.4c1.4-1 2.25-2.6 2.25-4.3Z" />
+      <path d="M11.25 9h3" />
+      <circle cx="8.75" cy="11" r="0.6" fill="currentColor" stroke="none" />
+      <path d="M19.5 11.25c.9 0 1.5-.55 1.5-1.4" />
+    </StrokeIcon>
+  );
+}
+
+export function EuroCircleIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M15.25 8.6a4.25 4.25 0 1 0 0 6.8" />
+      <path d="M7.75 10.75h5" />
+      <path d="M7.75 13.25h5" />
+    </StrokeIcon>
+  );
+}
+
+export function GrowthChartIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M5 19.5v-3" />
+      <path d="M9.5 19.5v-5.5" />
+      <path d="M14 19.5v-4" />
+      <path d="M18.5 19.5v-7.5" />
+      <path d="m4.5 12 4.75-4.25 3.5 2.5 5.75-5.5" />
+      <path d="M15.25 4.75h3.25V8" />
+    </StrokeIcon>
+  );
+}
+
 export function ChevronDownIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>
