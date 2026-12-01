@@ -1,4 +1,7 @@
 import type { StaticImageData } from "next/image";
+import etfTilesImage from "@/assets/images/articles/etf-tiles.jpg";
+import tradingAppChartImage from "@/assets/images/articles/trading-app-chart.jpg";
+import tradingAppFtseImage from "@/assets/images/articles/trading-app-ftse.jpg";
 import heroPortrait from "@/assets/images/portraits/hero.jpeg";
 import { CALCULATOR_MODES } from "@/config/calculator";
 
@@ -71,4 +74,69 @@ export const HERO_CONTENT: HeroContent = {
       position: "bottomRight",
     },
   ],
+};
+
+export type SectionHighlightTone = "cyan" | "coral";
+
+export interface SectionHeadingContent {
+  prefix: string;
+  highlight: string;
+  tone: SectionHighlightTone;
+}
+
+export interface HomeCalculatorContent {
+  headingPrefix: string;
+  intro: readonly string[];
+}
+
+export const HOME_CALCULATOR_CONTENT: HomeCalculatorContent = {
+  headingPrefix: "Rechner",
+  intro: [
+    "Mit einem breit gestreuten World-ETF sind historisch ca. 7–8 % Rendite pro Jahr möglich. Bei Einzelaktien sind die Chancen höher – allerdings auch mit mehr Risiko verbunden.",
+    "Nutzt die Schieberegler und seht, welches Wachstumspotenzial in eurem Geld steckt.",
+  ],
+};
+
+export interface ArticlePreview {
+  slug: string;
+  title: string;
+  category: string;
+  readingTimeMinutes: number;
+  image: StaticImageData;
+}
+
+export interface RatgeberContent {
+  heading: SectionHeadingContent;
+  intro: string;
+  articles: readonly ArticlePreview[];
+  allArticlesCta: HeroCallToAction;
+}
+
+export const RATGEBER_CONTENT: RatgeberContent = {
+  heading: { prefix: "Ratgeber", highlight: "Finanzthemen", tone: "cyan" },
+  intro: "Aktuelle Themen, praktische Alltagshacks und tiefgehendes Expertenwissen.",
+  articles: [
+    {
+      slug: "die-10-bekanntesten-etfs",
+      title: "Die 10 bekanntesten ETFs, die jeder kennen sollte",
+      category: "ETF",
+      readingTimeMinutes: 6,
+      image: etfTilesImage,
+    },
+    {
+      slug: "aktien-vs-etfs",
+      title: "Aktien vs. ETFs – die wichtigsten Unterschiede einfach erklärt",
+      category: "Basiswissen",
+      readingTimeMinutes: 6,
+      image: tradingAppFtseImage,
+    },
+    {
+      slug: "welcher-broker-passt-zu-dir",
+      title: "Broker: Welcher ist der passende für dich?",
+      category: "Broker",
+      readingTimeMinutes: 6,
+      image: tradingAppChartImage,
+    },
+  ],
+  allArticlesCta: { label: "Alle Artikel", href: "/wissen" },
 };

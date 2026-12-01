@@ -83,6 +83,25 @@ export function GrowthChartIcon(props: IconProps) {
   );
 }
 
+export function PercentIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M18 6 6 18" />
+      <circle cx="7.5" cy="7.5" r="2.25" />
+      <circle cx="16.5" cy="16.5" r="2.25" />
+    </StrokeIcon>
+  );
+}
+
+export function ArrowRightIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M4 12h16" />
+      <path d="m14 6 6 6-6 6" />
+    </StrokeIcon>
+  );
+}
+
 export function ChevronDownIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>
