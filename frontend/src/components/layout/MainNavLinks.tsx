@@ -77,7 +77,7 @@ export function MainNavLinks({ layout, onNavigate }: MainNavLinksProps) {
   }
 
   return (
-    <ul className="flex items-center gap-8 xl:gap-10">
+    <ul className="flex items-center gap-8 xl:gap-10 2xl:gap-12 3xl:gap-14">
       {MAIN_NAV_LINKS.map((link) =>
         link.children ? (
           <NavDropdownItem key={link.href} link={link} subLinks={link.children} pathname={pathname} />

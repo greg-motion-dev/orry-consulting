@@ -16,6 +16,7 @@
   --color-brand-cyan-dark: #064348;
   --color-brand-lemon: #f3e21b;
   --color-brand-coral: #f05a4a;
+  --breakpoint-3xl: 137.5rem;
 }
 
 @layer base {
