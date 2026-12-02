@@ -23,7 +23,7 @@ const SOCIAL_ICONS: Record<SocialPlatform, ComponentType<SVGProps<SVGSVGElement>
 const FOCUS_RING_CLASS =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
-const FOOTER_ENTRY_CLASS = `group flex cursor-pointer items-center justify-between gap-8 rounded-sm py-1 text-white/80 transition-colors hover:text-white ${FOCUS_RING_CLASS}`;
+const FOOTER_ENTRY_CLASS = `group flex cursor-pointer items-center justify-center gap-2 rounded-sm whitespace-nowrap sm:justify-between sm:gap-8 lg:gap-4 py-1 text-white/80 transition-colors hover:text-white ${FOCUS_RING_CLASS}`;
 
 function FooterChevron() {
   return (
@@ -39,8 +39,8 @@ export function SiteFooter() {
       <WaveDivider />
       <div className="bg-brand-cyan-dark">
         <div className={`${PAGE_CONTAINER_CLASS} pt-12 pb-10 lg:pt-16`}>
-          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr] lg:gap-10">
-            <div className="flex flex-col gap-8">
+          <div className="grid justify-items-center gap-12 text-center sm:grid-cols-2 sm:justify-items-start sm:text-left lg:grid-cols-4 lg:justify-items-stretch lg:gap-8 xl:gap-12">
+            <div className="flex flex-col items-center gap-8 sm:items-start">
               <Logo tone="light" className="h-9 w-auto lg:h-11" />
               <p className="max-w-xs text-lg leading-relaxed text-white/80">{SITE_TAGLINE}</p>
               <ul className="flex gap-4">
@@ -62,10 +62,10 @@ export function SiteFooter() {
             </div>
 
             {FOOTER_COLUMNS.map((column) => (
-              <nav key={column.title} aria-label={column.title}>
+              <nav key={column.title} aria-label={column.title} className="flex flex-col items-center sm:items-start">
                 <h2 className="font-heading text-xl font-medium text-white/90">{column.title}</h2>
                 <span aria-hidden="true" className="mt-3 block h-0.5 w-8 rounded-full bg-brand-coral" />
-                <ul className="mt-6 inline-flex flex-col gap-3">
+                <ul className="mt-6 inline-flex flex-col items-center gap-3 sm:items-stretch lg:flex lg:w-full">
                   {column.entries.map((entry) => (
                     <li key={entry.label}>
                       {entry.type === "link" ? (
@@ -74,7 +74,7 @@ export function SiteFooter() {
                           <FooterChevron />
                         </Link>
                       ) : (
-                        <CookieSettingsButton className={`${FOOTER_ENTRY_CLASS} w-full text-left`}>
+                        <CookieSettingsButton className={`${FOOTER_ENTRY_CLASS} w-full text-center sm:text-left`}>
                           {entry.label}
                           <FooterChevron />
                         </CookieSettingsButton>
@@ -86,7 +86,7 @@ export function SiteFooter() {
             ))}
           </div>
 
-          <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 text-white/75 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-14 flex flex-col items-center gap-4 border-t border-white/15 pt-8 text-center text-white/75 sm:flex-row sm:justify-between sm:text-left">
             <p>© {currentYear} Orryana. Alle Rechte vorbehalten.</p>
             <p className="flex items-center gap-3">
               Made for deine finanzielle Zukunft.
