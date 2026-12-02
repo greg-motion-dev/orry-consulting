@@ -8,6 +8,8 @@ import { CookieSettingsDialog } from "@/components/consent/CookieSettingsDialog"
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { PortfolioNotice } from "@/components/layout/PortfolioNotice";
+import { SITE_IS_INDEXABLE } from "@/config/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -27,6 +29,16 @@ export const metadata: Metadata = {
     default: "Orryana",
     template: "%s | Orryana",
   },
+  ...(SITE_IS_INDEXABLE
+    ? {}
+    : {
+        robots: {
+          index: false,
+          follow: false,
+          nocache: true,
+          googleBot: { index: false, follow: false, noimageindex: true, "max-snippet": 0 },
+        },
+      }),
 };
 
 interface RootLayoutProps {
@@ -46,6 +58,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             >
               Zum Inhalt springen
             </a>
+            <PortfolioNotice />
             <SiteHeader />
             <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
               {children}

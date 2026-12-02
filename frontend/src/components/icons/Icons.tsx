@@ -119,6 +119,26 @@ export function ArrowRightIcon(props: IconProps) {
   );
 }
 
+export function QuestionCircleIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.6 9.4a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.3-2.45 3.75" />
+      <circle cx="12" cy="16.75" r="0.6" fill="currentColor" stroke="none" />
+    </StrokeIcon>
+  );
+}
+
+export function InfoCircleIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5.5" />
+      <circle cx="12" cy="7.75" r="0.6" fill="currentColor" stroke="none" />
+    </StrokeIcon>
+  );
+}
+
 export function ChevronDownIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>
