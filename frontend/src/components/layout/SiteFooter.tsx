@@ -35,7 +35,7 @@ export function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 text-white">
+    <footer className="relative mt-24 text-white">
       <WaveDivider />
       <div className="bg-brand-cyan-dark">
         <div className={`${PAGE_CONTAINER_CLASS} pt-12 pb-10 lg:pt-16`}>
