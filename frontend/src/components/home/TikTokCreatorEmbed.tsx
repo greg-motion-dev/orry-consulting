@@ -1,9 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
-
-const TIKTOK_EMBED_SCRIPT_SRC = "https://www.tiktok.com/embed.js";
-const TIKTOK_EMBED_SCRIPT_ID = "tiktok-embed-script";
+import { useTikTokEmbedScript } from "@/lib/tiktok/use-tiktok-embed-script";
 
 interface TikTokCreatorEmbedProps {
   username: string;
@@ -11,14 +8,7 @@ interface TikTokCreatorEmbedProps {
 }
 
 export function TikTokCreatorEmbed({ username, profileUrl }: TikTokCreatorEmbedProps) {
-  useEffect(() => {
-    document.getElementById(TIKTOK_EMBED_SCRIPT_ID)?.remove();
-    const script = document.createElement("script");
-    script.id = TIKTOK_EMBED_SCRIPT_ID;
-    script.src = TIKTOK_EMBED_SCRIPT_SRC;
-    script.async = true;
-    document.body.appendChild(script);
-  }, [username]);
+  useTikTokEmbedScript(username);
 
   return (
     <div className="mx-auto w-full max-w-[48.75rem] overflow-hidden rounded-3xl bg-surface">

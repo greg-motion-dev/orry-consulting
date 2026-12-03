@@ -1,7 +1,4 @@
 import type { StaticImageData } from "next/image";
-import etfTilesImage from "@/assets/images/articles/etf-tiles.jpg";
-import tradingAppChartImage from "@/assets/images/articles/trading-app-chart.jpg";
-import tradingAppFtseImage from "@/assets/images/articles/trading-app-ftse.jpg";
 import newsletterIllustration from "@/assets/images/newsletter/newsletter.jpeg";
 import aboutPortrait from "@/assets/images/portraits/about.jpeg";
 import faqBackground from "@/assets/images/portraits/faq-background.jpg";
@@ -102,47 +99,15 @@ export const HOME_CALCULATOR_CONTENT: HomeCalculatorContent = {
   ],
 };
 
-export interface ArticlePreview {
-  slug: string;
-  title: string;
-  category: string;
-  readingTimeMinutes: number;
-  image: StaticImageData;
-}
-
 export interface RatgeberContent {
   heading: SectionHeadingContent;
   intro: string;
-  articles: readonly ArticlePreview[];
   allArticlesCta: HeroCallToAction;
 }
 
 export const RATGEBER_CONTENT: RatgeberContent = {
   heading: { prefix: "Ratgeber", highlight: "Finanzthemen", tone: "cyan" },
   intro: "Aktuelle Themen, praktische Alltagshacks und tiefgehendes Expertenwissen.",
-  articles: [
-    {
-      slug: "die-10-bekanntesten-etfs",
-      title: "Die 10 bekanntesten ETFs, die jeder kennen sollte",
-      category: "ETF",
-      readingTimeMinutes: 6,
-      image: etfTilesImage,
-    },
-    {
-      slug: "aktien-vs-etfs",
-      title: "Aktien vs. ETFs – die wichtigsten Unterschiede einfach erklärt",
-      category: "Basiswissen",
-      readingTimeMinutes: 6,
-      image: tradingAppFtseImage,
-    },
-    {
-      slug: "welcher-broker-passt-zu-dir",
-      title: "Broker: Welcher ist der passende für dich?",
-      category: "Broker",
-      readingTimeMinutes: 6,
-      image: tradingAppChartImage,
-    },
-  ],
   allArticlesCta: { label: "Alle Artikel", href: "/wissen" },
 };
 
