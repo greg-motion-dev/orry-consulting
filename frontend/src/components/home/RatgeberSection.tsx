@@ -1,13 +1,20 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons/Icons";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
 import { SectionHeading } from "@/components/sections/SectionHeading";
+import { ArticleCard } from "@/components/wissen/ArticleCard";
 import { RATGEBER_CONTENT } from "@/content/home";
-import type { ArticlePreview } from "@/content/home";
+import { getCategories, getLatestArticleSummaries } from "@/lib/wissen/data";
 
-export function RatgeberSection() {
+const RATGEBER_ARTICLE_COUNT = 3;
+
+export async function RatgeberSection() {
   const content = RATGEBER_CONTENT;
+  const [articles, categories] = await Promise.all([
+    getLatestArticleSummaries(RATGEBER_ARTICLE_COUNT),
+    getCategories(),
+  ]);
+  const categoryTitles = new Map(categories.map((category) => [category.id, category.title]));
 
   return (
     <section
@@ -19,9 +26,9 @@ export function RatgeberSection() {
       </SectionHeading>
 
       <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 xl:gap-12">
-        {content.articles.map((article) => (
+        {articles.map((article) => (
           <li key={article.slug}>
-            <ArticlePreviewCard article={article} />
+            <ArticleCard article={article} categoryTitle={categoryTitles.get(article.categoryId) ?? ""} />
           </li>
         ))}
       </ul>
@@ -34,37 +41,5 @@ export function RatgeberSection() {
         <ArrowRightIcon className="size-5" />
       </Link>
     </section>
-  );
-}
-
-interface ArticlePreviewCardProps {
-  article: ArticlePreview;
-}
-
-function ArticlePreviewCard({ article }: ArticlePreviewCardProps) {
-  return (
-    <Link
-      href={`/wissen/${article.slug}`}
-      className="group flex flex-col gap-4 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
-    >
-      <div className="flex items-center justify-between gap-4">
-        <span className="rounded-full border border-brand-cyan px-4 py-1 text-xs font-medium tracking-wide text-brand-cyan uppercase">
-          {article.category}
-        </span>
-        <span className="text-xs text-brand-cyan tabular-nums">{article.readingTimeMinutes} Min. Lesezeit</span>
-      </div>
-      <div className="overflow-hidden rounded-2xl bg-surface-subtle">
-        <Image
-          src={article.image}
-          alt=""
-          placeholder="blur"
-          sizes="(min-width: 1536px) 30rem, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="aspect-[3/2] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
-      </div>
-      <h3 className="text-lg leading-snug font-semibold text-ink transition-colors group-hover:text-brand-cyan sm:text-xl">
-        {article.title}
-      </h3>
-    </Link>
   );
 }

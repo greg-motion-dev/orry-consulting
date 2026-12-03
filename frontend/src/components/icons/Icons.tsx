@@ -139,6 +139,48 @@ export function InfoCircleIcon(props: IconProps) {
   );
 }
 
+export function BulbIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M9 18h6" />
+      <path d="M10 21h4" />
+      <path d="M12 3a6 6 0 0 0-3.6 10.8c.7.55 1.1 1.3 1.1 2.2v.5h5v-.5c0-.9.4-1.65 1.1-2.2A6 6 0 0 0 12 3Z" />
+    </StrokeIcon>
+  );
+}
+
+export function ShareIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <circle cx="18" cy="5.5" r="2.5" />
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="18" cy="18.5" r="2.5" />
+      <path d="m8.2 10.8 7.6-4.1" />
+      <path d="m8.2 13.2 7.6 4.1" />
+    </StrokeIcon>
+  );
+}
+
+export function DownloadIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M12 4v11" />
+      <path d="m7 10.5 5 5 5-5" />
+      <path d="M5 19.5h14" />
+    </StrokeIcon>
+  );
+}
+
+export function BookIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3v-12Z" />
+      <path d="M5 16.5a3 3 0 0 1 3-3h11" />
+      <path d="M9 8.5h6" />
+    </StrokeIcon>
+  );
+}
+
 export function ChevronDownIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>
