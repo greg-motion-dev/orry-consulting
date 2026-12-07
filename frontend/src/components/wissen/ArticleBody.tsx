@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import type {
   PortableTextBlock,
@@ -7,6 +6,7 @@ import type {
   PortableTextMarkComponentProps,
   PortableTextTypeComponentProps,
 } from "@portabletext/react";
+import { PortableTextLink } from "@/components/portable-text/PortableTextLink";
 import { CalculatorTeaser } from "@/components/wissen/blocks/CalculatorTeaser";
 import { ChallengeCard } from "@/components/wissen/blocks/ChallengeCard";
 import { MicroSavingsCard } from "@/components/wissen/blocks/MicroSavingsCard";
@@ -20,30 +20,6 @@ import type {
   StatCalloutBlock,
   VideoEmbedBlock,
 } from "@/lib/wissen/types";
-
-interface LinkMark {
-  _type: "link";
-  href: string;
-}
-
-const LINK_CLASS =
-  "font-medium text-brand-cyan underline underline-offset-2 hover:text-brand-cyan-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan";
-
-function ArticleLink({ value, children }: PortableTextMarkComponentProps<LinkMark>) {
-  const href = value?.href ?? "";
-  if (href.startsWith("/")) {
-    return (
-      <Link href={href} className={LINK_CLASS}>
-        {children}
-      </Link>
-    );
-  }
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
-      {children}
-    </a>
-  );
-}
 
 const ARTICLE_COMPONENTS: PortableTextComponents = {
   block: {
@@ -61,7 +37,7 @@ const ARTICLE_COMPONENTS: PortableTextComponents = {
     strong: ({ children }: PortableTextMarkComponentProps) => (
       <strong className="font-semibold text-ink">{children}</strong>
     ),
-    link: ArticleLink,
+    link: PortableTextLink,
   },
   types: {
     statCallout: ({ value }: PortableTextTypeComponentProps<StatCalloutBlock>) => <StatCallout block={value} />,
@@ -86,7 +62,7 @@ const SUMMARY_COMPONENTS: PortableTextComponents = {
   },
   marks: {
     strong: ({ children }: PortableTextMarkComponentProps) => <strong className="font-bold">{children}</strong>,
-    link: ArticleLink,
+    link: PortableTextLink,
   },
 };
 

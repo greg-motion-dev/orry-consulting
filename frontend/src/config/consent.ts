@@ -38,7 +38,7 @@ export const CONSENT_CATEGORIES: readonly ConsentCategoryInfo[] = [
       {
         name: "Google Analytics 4",
         provider: "Google Ireland Limited",
-        purpose: "Anonymisierte Reichweitenmessung und Nutzungsstatistiken.",
+        purpose: "Pseudonyme Reichweitenmessung und Nutzungsstatistiken.",
         storage: "Cookies „_ga“ und „_ga_*“, bis zu 2 Jahre",
       },
     ],
@@ -47,18 +47,12 @@ export const CONSENT_CATEGORIES: readonly ConsentCategoryInfo[] = [
     id: "externalMedia",
     title: "Externe Medien & Marketing",
     description:
-      "Erlaubt das Laden von Inhalten externer Plattformen wie TikTok- oder YouTube-Videos. Dabei werden Daten wie deine IP-Adresse an den jeweiligen Anbieter übertragen.",
+      "Erlaubt das Laden von Inhalten externer Plattformen, derzeit TikTok-Videos. Dabei werden Daten wie deine IP-Adresse an den Anbieter übertragen.",
     services: [
       {
         name: "TikTok",
         provider: "TikTok Technology Limited",
         purpose: "Einbettung von TikTok-Videos.",
-        storage: "Cookies des Anbieters, Laufzeit laut Anbieter",
-      },
-      {
-        name: "YouTube",
-        provider: "Google Ireland Limited",
-        purpose: "Einbettung von YouTube-Videos.",
         storage: "Cookies des Anbieters, Laufzeit laut Anbieter",
       },
     ],
@@ -68,7 +62,7 @@ export const CONSENT_CATEGORIES: readonly ConsentCategoryInfo[] = [
 export const CONSENT_COPY = {
   bannerTitle: "Cookies & Datenschutz",
   bannerText:
-    "Wir verwenden technisch notwendige Speicherungen, damit diese Website funktioniert. Mit deiner Einwilligung nutzen wir außerdem Google Analytics zur Reichweitenmessung und laden externe Inhalte wie TikTok- und YouTube-Videos. Dabei können Daten an Anbieter in Drittländern wie den USA übertragen werden. Du kannst deine Auswahl jederzeit über „Cookie-Einstellungen“ im Footer ändern.",
+    "Wir verwenden technisch notwendige Speicherungen, damit diese Website funktioniert. Mit deiner Einwilligung nutzen wir außerdem Google Analytics zur Reichweitenmessung und laden externe Inhalte wie TikTok-Videos. Dabei können Daten an Anbieter in Drittländern wie den USA übertragen werden. Du kannst deine Auswahl jederzeit über „Cookie-Einstellungen“ im Footer ändern.",
   acceptAll: "Alle akzeptieren",
   rejectAll: "Nur notwendige",
   openSettings: "Einstellungen",

@@ -3,6 +3,7 @@ import etfTilesImage from "@/assets/images/articles/etf-tiles.jpg";
 import tradingAppChartImage from "@/assets/images/articles/trading-app-chart.jpg";
 import tradingAppFtseImage from "@/assets/images/articles/trading-app-ftse.jpg";
 import { CALCULATOR_MODES } from "@/config/calculator";
+import { textBlock } from "@/lib/portable-text";
 import type {
   Article,
   ArticleBodyNode,
@@ -12,28 +13,6 @@ import type {
 } from "@/lib/wissen/types";
 
 export type ArticleSource = Omit<Article, "readingTimeMinutes">;
-
-type SpanInput = string | { text: string; strong?: boolean; href?: string };
-
-function textBlock(key: string, style: "normal" | "h2" | "h3", spans: readonly SpanInput[]): PortableTextBlock {
-  const markDefs: { _key: string; _type: "link"; href: string }[] = [];
-  const children = spans.map((span, index) => {
-    if (typeof span === "string") {
-      return { _type: "span", _key: `${key}-s${index}`, text: span, marks: [] };
-    }
-    const marks: string[] = [];
-    if (span.strong) {
-      marks.push("strong");
-    }
-    if (span.href) {
-      const linkKey = `${key}-l${index}`;
-      markDefs.push({ _key: linkKey, _type: "link", href: span.href });
-      marks.push(linkKey);
-    }
-    return { _type: "span", _key: `${key}-s${index}`, text: span.text, marks };
-  });
-  return { _type: "block", _key: key, style, markDefs, children };
-}
 
 const DUMMY_PARAGRAPHS = [
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
