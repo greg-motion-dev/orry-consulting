@@ -1,3 +1,4 @@
+import { TEXT_LINK_CLASS } from "@/components/consent/consent-styles";
 import type { StatCalloutBlock } from "@/lib/wissen/types";
 
 interface StatCalloutProps {
@@ -11,7 +12,20 @@ export function StatCallout({ block }: StatCalloutProps) {
         {block.prefix} <span className="text-brand-coral">{block.highlight}</span> {block.suffix}
       </blockquote>
       <figcaption className="text-xs text-ink-muted">
-        {block.source ? `Quelle: ${block.source}` : "Quelle folgt"}
+        {block.source ? (
+          <>
+            Quelle:{" "}
+            {block.sourceUrl ? (
+              <a href={block.sourceUrl} target="_blank" rel="noopener noreferrer" className={TEXT_LINK_CLASS}>
+                {block.source}
+              </a>
+            ) : (
+              block.source
+            )}
+          </>
+        ) : (
+          "Quelle folgt"
+        )}
       </figcaption>
     </figure>
   );

@@ -1,15 +1,16 @@
-import Image from "next/image";
 import { PiggyBankIcon } from "@/components/icons/Icons";
+import { SanityImage } from "@/components/sanity/SanityImage";
 import type { ArticleImage } from "@/lib/wissen/types";
 
 interface ArticleImageFrameProps {
   image: ArticleImage;
+  aspectRatio: number;
   sizes: string;
   className?: string;
   eager?: boolean;
 }
 
-export function ArticleImageFrame({ image, sizes, className = "", eager = false }: ArticleImageFrameProps) {
+export function ArticleImageFrame({ image, aspectRatio, sizes, className = "", eager = false }: ArticleImageFrameProps) {
   if (image.kind === "placeholder") {
     return (
       <div
@@ -22,12 +23,12 @@ export function ArticleImageFrame({ image, sizes, className = "", eager = false 
   }
 
   return (
-    <Image
-      src={image.src}
+    <SanityImage
+      image={image.image}
       alt={image.alt}
-      placeholder="blur"
+      aspectRatio={aspectRatio}
       sizes={sizes}
-      {...(eager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+      eager={eager}
       className={`object-cover ${className}`}
     />
   );

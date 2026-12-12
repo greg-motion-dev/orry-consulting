@@ -9,8 +9,6 @@ import {
   getWissenPageContent,
 } from "@/lib/wissen/data";
 
-export const dynamicParams = false;
-
 export async function generateStaticParams() {
   const categories = await getCategories();
   return categories.map((category) => ({ slug: category.slug }));

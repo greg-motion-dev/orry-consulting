@@ -1,7 +1,7 @@
-import type { StaticImageData } from "next/image";
 import type { PortableTextBlock } from "@portabletext/react";
-import type { FaqEntry } from "@/components/faq/FaqAccordion";
+import type { FaqCallToAction } from "@/components/faq/FaqAccordion";
 import type { CalculatorMode, CalculatorValues } from "@/config/calculator";
+import type { SanityImageData } from "@/sanity/lib/image";
 
 export interface Category {
   id: string;
@@ -11,7 +11,7 @@ export interface Category {
 }
 
 export type ArticleImage =
-  | { kind: "photo"; src: StaticImageData; alt: string; credit?: string }
+  | { kind: "sanity"; image: SanityImageData; alt: string; credit?: string }
   | { kind: "placeholder"; alt: string };
 
 export interface ArticleTitle {
@@ -27,6 +27,7 @@ export interface StatCalloutBlock {
   highlight: string;
   suffix: string;
   source: string | null;
+  sourceUrl: string | null;
 }
 
 export interface MicroSavingsBlock {
@@ -85,11 +86,20 @@ export interface ArticleSummary {
   readingTimeMinutes: number;
 }
 
+export interface ArticleFaq {
+  id: string;
+  question: string;
+  answer: PortableTextBlock[];
+  cta?: FaqCallToAction;
+}
+
 export interface Article extends ArticleSummary {
   summaryBox: PortableTextBlock[];
   body: ArticleBodyNode[];
   faqTopic: string;
-  relatedFaqs: readonly FaqEntry[];
+  relatedFaqs: readonly ArticleFaq[];
+  metaTitle: string | null;
+  metaDescription: string | null;
 }
 
 export interface WissenPageContent {

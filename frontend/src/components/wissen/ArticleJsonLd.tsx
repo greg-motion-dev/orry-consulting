@@ -1,3 +1,4 @@
+import { toPlainText } from "@portabletext/react";
 import { articleTitleText } from "@/lib/wissen/data";
 import type { Article } from "@/lib/wissen/types";
 
@@ -28,7 +29,7 @@ export function ArticleJsonLd({ article }: ArticleJsonLdProps) {
           mainEntity: article.relatedFaqs.map((faq) => ({
             "@type": "Question",
             name: faq.question,
-            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            acceptedAnswer: { "@type": "Answer", text: toPlainText([...faq.answer]) },
           })),
         }
       : null;

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { useId, useState } from "react";
+import type { ReactNode } from "react";
 import { ArrowRightIcon, ChevronDownIcon, InfoCircleIcon, QuestionCircleIcon } from "@/components/icons/Icons";
 
 export interface FaqCallToAction {
@@ -14,7 +15,7 @@ export interface FaqCallToAction {
 export interface FaqEntry {
   id: string;
   question: string;
-  answer: string;
+  answer: ReactNode;
   cta?: FaqCallToAction;
 }
 
@@ -86,7 +87,9 @@ function FaqAccordionItem({ item, isOpen, onToggle }: FaqAccordionItemProps) {
               className="overflow-hidden"
             >
               <div className="flex flex-col items-start gap-5 px-4 pb-5 pl-[4.75rem] sm:px-5 sm:pb-6 sm:pl-[5.5rem]">
-                <p className="leading-relaxed text-ink-muted">{item.answer}</p>
+                <div className="flex flex-col gap-3 leading-relaxed text-ink-muted">
+                  {typeof item.answer === "string" ? <p>{item.answer}</p> : item.answer}
+                </div>
                 {item.cta ? (
                   <Link
                     href={item.cta.href}

@@ -26,6 +26,7 @@ export function ArticleCard({ article, categoryTitle, headingLevel = "h3" }: Art
       <div className="overflow-hidden rounded-2xl bg-surface-subtle">
         <ArticleImageFrame
           image={article.image}
+          aspectRatio={3 / 2}
           sizes="(min-width: 1536px) 30rem, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="aspect-[3/2] w-full transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />

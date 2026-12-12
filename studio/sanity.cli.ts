@@ -12,7 +12,7 @@ export default defineCliConfig({
     autoUpdates: true,
   },
   typegen: {
-    path: "../frontend/src/**/*.{ts,tsx}",
+    path: "../frontend/src/sanity/**/*.ts",
     schema: "./schema.json",
     generates: "../frontend/src/sanity/types.ts",
     overloadClientMethods: false,
