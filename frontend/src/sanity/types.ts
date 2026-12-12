@@ -709,3 +709,174 @@ export type AllSanitySchemaTypes =
   | SanityAssetSourceData
   | SanityImageAsset
   | Geopoint;
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: CATEGORIES_QUERY
+// Query: *[_type == "category" && defined(slug.current)] | order(coalesce(sortOrder, 9999) asc, title asc) {  "id": _id,  "slug": slug.current,  title,  description}
+export type CATEGORIES_QUERY_RESULT = Array<{
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+}>;
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: ARTICLE_SUMMARIES_QUERY
+// Query: *[_type == "post" && defined(slug.current) && defined(category) && (!defined($categoryId) || category._ref == $categoryId)] | order(publishedAt desc) {    "slug": slug.current,  title,  titleHighlight,  "categoryId": category._ref,  publishedAt,  excerpt,  "mainImage": mainImage{  asset,  crop,  hotspot,  alt,  credit,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{ width, height }},  "wordCount": length(string::split(pt::text(summaryBox) + " " + pt::text(body), " "))}
+export type ARTICLE_SUMMARIES_QUERY_RESULT = Array<{
+  slug: string;
+  title: string;
+  titleHighlight: string | null;
+  categoryId: string;
+  publishedAt: string;
+  excerpt: string;
+  mainImage: {
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    alt: string | null;
+    credit: string | null;
+    lqip: string | null;
+    dimensions: {
+      width: number;
+      height: number;
+    } | null;
+  } | null;
+  wordCount: number;
+}>;
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: ARTICLE_SLUGS_QUERY
+// Query: *[_type == "post" && defined(slug.current) && defined(category)].slug.current
+export type ARTICLE_SLUGS_QUERY_RESULT = Array<string>;
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: ARTICLE_BY_SLUG_QUERY
+// Query: *[_type == "post" && defined(slug.current) && defined(category) && slug.current == $slug][0] {    "slug": slug.current,  title,  titleHighlight,  "categoryId": category._ref,  publishedAt,  excerpt,  "mainImage": mainImage{  asset,  crop,  hotspot,  alt,  credit,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{ width, height }},  "wordCount": length(string::split(pt::text(summaryBox) + " " + pt::text(body), " ")),  summaryBox,  body,  faqTopic,  "relatedFaqs": relatedFaqs[]->{ "id": _id, question, answer, cta },  seo}
+export type ARTICLE_BY_SLUG_QUERY_RESULT = {
+  slug: string;
+  title: string;
+  titleHighlight: string | null;
+  categoryId: string;
+  publishedAt: string;
+  excerpt: string;
+  mainImage: {
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    alt: string | null;
+    credit: string | null;
+    lqip: string | null;
+    dimensions: {
+      width: number;
+      height: number;
+    } | null;
+  } | null;
+  wordCount: number;
+  summaryBox: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: "bullet";
+    markDefs?: Array<{
+      href: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  body: Array<
+    | ({
+        _key: string;
+      } & CalculatorTeaser)
+    | ({
+        _key: string;
+      } & ChallengeCard)
+    | ({
+        _key: string;
+      } & MicroSavings)
+    | ({
+        _key: string;
+      } & StatCallout)
+    | ({
+        _key: string;
+      } & VideoEmbed)
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "h2" | "h3" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+  >;
+  faqTopic: string | null;
+  relatedFaqs: Array<{
+    id: string;
+    question: string;
+    answer: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: "bullet";
+      markDefs?: Array<{
+        href: string;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    cta: CallToAction | null;
+  }> | null;
+  seo: Seo | null;
+} | null;
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: WISSEN_SETTINGS_QUERY
+// Query: *[_id == "siteSettings"][0] {  wissenPage,  starterGuide}
+export type WISSEN_SETTINGS_QUERY_RESULT =
+  | {
+      wissenPage: null;
+      starterGuide: null;
+    }
+  | {
+      wissenPage: {
+        heading: SectionHeading;
+        intro?: string;
+        allCategoriesLabel: string;
+        emptyCategoryNotice: string;
+      } | null;
+      starterGuide: {
+        headline: string;
+        headlineHighlight?: string;
+        lead?: string;
+        emailLabel: string;
+        emailPlaceholder?: string;
+        submitLabel: string;
+        reassurance?: string;
+        comingSoonNotice?: string;
+      } | null;
+    }
+  | null;

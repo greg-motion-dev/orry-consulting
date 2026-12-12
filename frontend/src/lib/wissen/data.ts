@@ -1,83 +1,21 @@
-import { toPlainText } from "@portabletext/react";
-import type { PortableTextBlock } from "@portabletext/react";
+import { DEFAULT_STARTER_GUIDE_CONTENT, DEFAULT_WISSEN_PAGE_CONTENT } from "@/content/wissen";
+import { toArticle, toArticleSummary } from "@/lib/wissen/mappers";
+import type { Article, ArticleSummary, Category, StarterGuideContent, WissenPageContent } from "@/lib/wissen/types";
+import { sanityFetch } from "@/sanity/lib/client";
 import {
-  STARTER_GUIDE_CONTENT,
-  WISSEN_ARTICLES,
-  WISSEN_CATEGORIES,
-  WISSEN_PAGE_CONTENT,
-} from "@/content/wissen";
-import type { ArticleSource } from "@/content/wissen";
+  ARTICLE_BY_SLUG_QUERY,
+  ARTICLE_SLUGS_QUERY,
+  ARTICLE_SUMMARIES_QUERY,
+  CATEGORIES_QUERY,
+  WISSEN_SETTINGS_QUERY,
+} from "@/sanity/lib/queries";
 import type {
-  Article,
-  ArticleBodyNode,
-  ArticleCustomBlock,
-  ArticleSummary,
-  Category,
-  StarterGuideContent,
-  WissenPageContent,
-} from "@/lib/wissen/types";
-
-const WORDS_PER_MINUTE = 200;
-
-const CUSTOM_BLOCK_TYPES: ReadonlySet<string> = new Set<ArticleCustomBlock["_type"]>([
-  "statCallout",
-  "microSavings",
-  "challengeCard",
-  "calculatorTeaser",
-  "videoEmbed",
-]);
-
-export function isCustomBlock(node: ArticleBodyNode): node is ArticleCustomBlock {
-  return CUSTOM_BLOCK_TYPES.has(node._type);
-}
-
-function isTextBlock(node: ArticleBodyNode): node is PortableTextBlock {
-  return !isCustomBlock(node);
-}
-
-function customBlockText(node: ArticleCustomBlock): string {
-  switch (node._type) {
-    case "statCallout":
-      return `${node.prefix} ${node.highlight} ${node.suffix}`;
-    case "microSavings":
-      return node.text;
-    case "challengeCard":
-      return `${node.title} ${node.description} ${node.highlight}`;
-    default:
-      return "";
-  }
-}
-
-function countWords(text: string): number {
-  return text.split(/\s+/).filter(Boolean).length;
-}
-
-function calculateReadingTime(article: ArticleSource): number {
-  const blocks = [...article.summaryBox, ...article.body.filter(isTextBlock)];
-  const customText = article.body.filter(isCustomBlock).map(customBlockText).join(" ");
-  const words = countWords(toPlainText(blocks)) + countWords(customText);
-  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
-}
-
-function toArticle(source: ArticleSource): Article {
-  return { ...source, readingTimeMinutes: calculateReadingTime(source) };
-}
-
-function toSummary(article: Article): ArticleSummary {
-  return {
-    slug: article.slug,
-    title: article.title,
-    categoryId: article.categoryId,
-    publishedAt: article.publishedAt,
-    excerpt: article.excerpt,
-    image: article.image,
-    readingTimeMinutes: article.readingTimeMinutes,
-  };
-}
-
-function sortByNewest(articles: readonly ArticleSource[]): ArticleSource[] {
-  return [...articles].sort((first, second) => second.publishedAt.localeCompare(first.publishedAt));
-}
+  ARTICLE_BY_SLUG_QUERY_RESULT,
+  ARTICLE_SLUGS_QUERY_RESULT,
+  ARTICLE_SUMMARIES_QUERY_RESULT,
+  CATEGORIES_QUERY_RESULT,
+  WISSEN_SETTINGS_QUERY_RESULT,
+} from "@/sanity/types";
 
 export function articleTitleText(article: Pick<ArticleSummary, "title">): string {
   return `${article.title.before}${article.title.highlight ?? ""}${article.title.after ?? ""}`;
@@ -92,17 +30,22 @@ export function categoryHref(slug: string): string {
 }
 
 export async function getCategories(): Promise<readonly Category[]> {
-  return WISSEN_CATEGORIES;
+  const rows = await sanityFetch<CATEGORIES_QUERY_RESULT>({ query: CATEGORIES_QUERY, tags: ["category"] });
+  return rows.map((row) => ({ id: row.id, slug: row.slug, title: row.title, description: row.description ?? "" }));
 }
 
 export async function getCategoryBySlug(slug: string): Promise<Category | null> {
-  return WISSEN_CATEGORIES.find((category) => category.slug === slug) ?? null;
+  const categories = await getCategories();
+  return categories.find((category) => category.slug === slug) ?? null;
 }
 
 export async function getArticleSummaries(categoryId?: string): Promise<readonly ArticleSummary[]> {
-  return sortByNewest(WISSEN_ARTICLES)
-    .filter((article) => categoryId === undefined || article.categoryId === categoryId)
-    .map((article) => toSummary(toArticle(article)));
+  const rows = await sanityFetch<ARTICLE_SUMMARIES_QUERY_RESULT>({
+    query: ARTICLE_SUMMARIES_QUERY,
+    params: { categoryId: categoryId ?? null },
+    tags: ["post"],
+  });
+  return rows.map(toArticleSummary);
 }
 
 export async function getLatestArticleSummaries(limit: number): Promise<readonly ArticleSummary[]> {
@@ -110,18 +53,51 @@ export async function getLatestArticleSummaries(limit: number): Promise<readonly
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
-  const source = WISSEN_ARTICLES.find((article) => article.slug === slug);
-  return source ? toArticle(source) : null;
+  const row = await sanityFetch<ARTICLE_BY_SLUG_QUERY_RESULT>({
+    query: ARTICLE_BY_SLUG_QUERY,
+    params: { slug },
+    tags: ["post", "faqItem"],
+  });
+  return row ? toArticle(row) : null;
 }
 
 export async function getArticleSlugs(): Promise<readonly string[]> {
-  return WISSEN_ARTICLES.map((article) => article.slug);
+  return sanityFetch<ARTICLE_SLUGS_QUERY_RESULT>({ query: ARTICLE_SLUGS_QUERY, tags: ["post"] });
+}
+
+async function getWissenSettings(): Promise<WISSEN_SETTINGS_QUERY_RESULT> {
+  return sanityFetch<WISSEN_SETTINGS_QUERY_RESULT>({ query: WISSEN_SETTINGS_QUERY, tags: ["siteSettings"] });
 }
 
 export async function getWissenPageContent(): Promise<WissenPageContent> {
-  return WISSEN_PAGE_CONTENT;
+  const wissenPage = (await getWissenSettings())?.wissenPage;
+  const defaults = DEFAULT_WISSEN_PAGE_CONTENT;
+  if (!wissenPage) {
+    return defaults;
+  }
+  return {
+    headingPrefix: wissenPage.heading.prefix,
+    headingHighlight: wissenPage.heading.highlight,
+    intro: wissenPage.intro ?? defaults.intro,
+    allCategoriesLabel: wissenPage.allCategoriesLabel,
+    emptyCategoryNotice: wissenPage.emptyCategoryNotice,
+  };
 }
 
 export async function getStarterGuideContent(): Promise<StarterGuideContent> {
-  return STARTER_GUIDE_CONTENT;
+  const starterGuide = (await getWissenSettings())?.starterGuide;
+  const defaults = DEFAULT_STARTER_GUIDE_CONTENT;
+  if (!starterGuide) {
+    return defaults;
+  }
+  return {
+    headline: starterGuide.headline,
+    headlineHighlight: starterGuide.headlineHighlight ?? "",
+    lead: starterGuide.lead ?? defaults.lead,
+    emailLabel: starterGuide.emailLabel,
+    emailPlaceholder: starterGuide.emailPlaceholder ?? defaults.emailPlaceholder,
+    submitLabel: starterGuide.submitLabel,
+    reassurance: starterGuide.reassurance ?? defaults.reassurance,
+    comingSoonNotice: starterGuide.comingSoonNotice ?? defaults.comingSoonNotice,
+  };
 }

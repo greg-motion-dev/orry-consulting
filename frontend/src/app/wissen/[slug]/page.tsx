@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaqAccordion } from "@/components/faq/FaqAccordion";
+import { FaqAnswerText } from "@/components/faq/FaqAnswerText";
 import { BulbIcon } from "@/components/icons/Icons";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
@@ -19,8 +20,9 @@ import {
   getCategories,
   getStarterGuideContent,
 } from "@/lib/wissen/data";
+import { buildCroppedImageUrl } from "@/sanity/lib/image";
 
-export const dynamicParams = false;
+const OPEN_GRAPH_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
 export async function generateStaticParams() {
   const slugs = await getArticleSlugs();
@@ -33,11 +35,17 @@ export async function generateMetadata({ params }: PageProps<"/wissen/[slug]">):
   if (!article) {
     return {};
   }
+  const title = article.metaTitle ?? articleTitleText(article);
+  const description = article.metaDescription ?? article.excerpt;
+  const openGraphImage =
+    article.image.kind === "sanity"
+      ? [{ url: buildCroppedImageUrl(article.image.image, OPEN_GRAPH_IMAGE_SIZE), ...OPEN_GRAPH_IMAGE_SIZE, alt: article.image.alt }]
+      : [];
   return {
-    title: articleTitleText(article),
-    description: article.excerpt,
+    title,
+    description,
     alternates: { canonical: articleHref(article.slug) },
-    openGraph: { type: "article", publishedTime: article.publishedAt },
+    openGraph: { type: "article", title, description, publishedTime: article.publishedAt, images: openGraphImage },
   };
 }
 
@@ -51,7 +59,13 @@ export default async function ArticlePage({ params }: PageProps<"/wissen/[slug]"
   const [categories, starterGuide] = await Promise.all([getCategories(), getStarterGuideContent()]);
   const category = categories.find((entry) => entry.id === article.categoryId);
   const titleText = articleTitleText(article);
-  const [firstFaq] = article.relatedFaqs;
+  const faqEntries = article.relatedFaqs.map((faq) => ({
+    id: faq.id,
+    question: faq.question,
+    answer: <FaqAnswerText value={faq.answer} />,
+    ...(faq.cta ? { cta: faq.cta } : {}),
+  }));
+  const [firstFaq] = faqEntries;
 
   return (
     <div className={`${PAGE_CONTAINER_CLASS} flex flex-col gap-16 py-10 lg:gap-20 lg:py-14`}>
@@ -90,11 +104,12 @@ export default async function ArticlePage({ params }: PageProps<"/wissen/[slug]"
           <figure className="relative overflow-hidden rounded-2xl bg-surface-subtle">
             <ArticleImageFrame
               image={article.image}
+              aspectRatio={16 / 9}
               sizes="(min-width: 768px) 48rem, 100vw"
               className="aspect-[16/9] w-full"
               eager
             />
-            {article.image.kind === "photo" && article.image.credit ? (
+            {article.image.kind === "sanity" && article.image.credit ? (
               <figcaption className="absolute bottom-2 left-3 text-[0.7rem] text-white/85 drop-shadow">
                 Foto: {article.image.credit}
               </figcaption>
@@ -127,7 +142,7 @@ export default async function ArticlePage({ params }: PageProps<"/wissen/[slug]"
         <StarterGuideBanner content={starterGuide} />
       </div>
 
-      {article.relatedFaqs.length > 0 ? (
+      {faqEntries.length > 0 ? (
         <section aria-labelledby="article-faq-heading" className="mx-auto flex w-full max-w-3xl flex-col gap-8">
           <h2
             id="article-faq-heading"
@@ -135,7 +150,7 @@ export default async function ArticlePage({ params }: PageProps<"/wissen/[slug]"
           >
             <span className="text-brand-cyan">{article.faqTopic}:</span> die am häufigsten gestellten Fragen
           </h2>
-          <FaqAccordion items={article.relatedFaqs} {...(firstFaq ? { defaultOpenId: firstFaq.id } : {})} />
+          <FaqAccordion items={faqEntries} {...(firstFaq ? { defaultOpenId: firstFaq.id } : {})} />
         </section>
       ) : null}
     </div>

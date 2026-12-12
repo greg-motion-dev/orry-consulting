@@ -14,6 +14,9 @@ export async function RatgeberSection() {
     getLatestArticleSummaries(RATGEBER_ARTICLE_COUNT),
     getCategories(),
   ]);
+  if (articles.length === 0) {
+    return null;
+  }
   const categoryTitles = new Map(categories.map((category) => [category.id, category.title]));
 
   return (
