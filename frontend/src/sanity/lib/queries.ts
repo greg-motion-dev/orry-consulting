@@ -21,6 +21,8 @@ const ARTICLE_SUMMARY_PROJECTION = `
   "wordCount": length(string::split(pt::text(summaryBox) + " " + pt::text(body), " "))
 `;
 
+const FAQ_PROJECTION = `{ "id": _id, question, answer, cta }`;
+
 const PUBLISHED_ARTICLE_FILTER = `_type == "post" && defined(slug.current) && defined(category)`;
 
 export const CATEGORIES_QUERY = defineQuery(`*[_type == "category" && defined(slug.current)] | order(coalesce(sortOrder, 9999) asc, title asc) {
@@ -41,11 +43,50 @@ export const ARTICLE_BY_SLUG_QUERY = defineQuery(`*[${PUBLISHED_ARTICLE_FILTER} 
   summaryBox,
   body,
   faqTopic,
-  "relatedFaqs": relatedFaqs[]->{ "id": _id, question, answer, cta },
+  "relatedFaqs": relatedFaqs[]->${FAQ_PROJECTION},
   seo
 }`);
 
 export const WISSEN_SETTINGS_QUERY = defineQuery(`*[_id == "siteSettings"][0] {
   wissenPage,
   starterGuide
+}`);
+
+export const FAQS_BY_CONTEXT_QUERY = defineQuery(`*[_type == "faqItem" && $context in contexts] | order(sortOrder asc, question asc) ${FAQ_PROJECTION}`);
+
+export const BROKERS_QUERY = defineQuery(`*[_type == "broker" && defined(slug.current)] | order(sortOrder asc, name asc) {
+  "id": _id,
+  "slug": slug.current,
+  name,
+  depotName,
+  initials,
+  "logo": logo${IMAGE_PROJECTION},
+  badge,
+  isWinner,
+  rating,
+  depotFee,
+  orderFee,
+  etfSavingsPlanFee,
+  goodFor,
+  filterTags,
+  affiliateUrl,
+  sortOrder
+}`);
+
+export const BROKER_COMPARISON_PAGE_QUERY = defineQuery(`*[_type == "brokerComparisonPage" && _id == "brokerComparisonPage"][0] {
+  title,
+  titleHighlight,
+  subtitle,
+  intro,
+  editorialCard,
+  lastUpdated,
+  filterLabels,
+  rows,
+  beginnerMonthlyContribution,
+  pendingLabel,
+  pendingLinkLabel,
+  methodology,
+  ratingCriteria,
+  affiliateDisclosure,
+  nonAdviceDisclaimer
 }`);

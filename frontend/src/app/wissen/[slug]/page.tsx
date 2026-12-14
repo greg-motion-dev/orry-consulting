@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FaqAccordion } from "@/components/faq/FaqAccordion";
-import { FaqAnswerText } from "@/components/faq/FaqAnswerText";
+import { FaqList } from "@/components/faq/FaqList";
 import { BulbIcon } from "@/components/icons/Icons";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
@@ -59,13 +58,6 @@ export default async function ArticlePage({ params }: PageProps<"/wissen/[slug]"
   const [categories, starterGuide] = await Promise.all([getCategories(), getStarterGuideContent()]);
   const category = categories.find((entry) => entry.id === article.categoryId);
   const titleText = articleTitleText(article);
-  const faqEntries = article.relatedFaqs.map((faq) => ({
-    id: faq.id,
-    question: faq.question,
-    answer: <FaqAnswerText value={faq.answer} />,
-    ...(faq.cta ? { cta: faq.cta } : {}),
-  }));
-  const [firstFaq] = faqEntries;
 
   return (
     <div className={`${PAGE_CONTAINER_CLASS} flex flex-col gap-16 py-10 lg:gap-20 lg:py-14`}>
@@ -142,7 +134,7 @@ export default async function ArticlePage({ params }: PageProps<"/wissen/[slug]"
         <StarterGuideBanner content={starterGuide} />
       </div>
 
-      {faqEntries.length > 0 ? (
+      {article.relatedFaqs.length > 0 ? (
         <section aria-labelledby="article-faq-heading" className="mx-auto flex w-full max-w-3xl flex-col gap-8">
           <h2
             id="article-faq-heading"
@@ -150,7 +142,7 @@ export default async function ArticlePage({ params }: PageProps<"/wissen/[slug]"
           >
             <span className="text-brand-cyan">{article.faqTopic}:</span> die am häufigsten gestellten Fragen
           </h2>
-          <FaqAccordion items={faqEntries} {...(firstFaq ? { defaultOpenId: firstFaq.id } : {})} />
+          <FaqList faqs={article.relatedFaqs} />
         </section>
       ) : null}
     </div>

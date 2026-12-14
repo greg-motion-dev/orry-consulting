@@ -29,3 +29,29 @@ export function textBlock(
 export function bulletBlock(key: string, spans: readonly SpanInput[]): PortableTextBlock {
   return { ...textBlock(key, "normal", spans), listItem: "bullet", level: 1 };
 }
+
+interface TextBlockRow {
+  _type: "block";
+  _key: string;
+  style?: string;
+  listItem?: string;
+  level?: number;
+  markDefs?: { _key: string; _type: "link"; href: string }[];
+  children?: { _key: string; _type: "span"; text?: string; marks?: string[] }[];
+}
+
+export function toTextBlock(row: TextBlockRow): PortableTextBlock {
+  return {
+    _type: "block",
+    _key: row._key,
+    style: row.style ?? "normal",
+    ...(row.listItem ? { listItem: row.listItem, level: row.level ?? 1 } : {}),
+    markDefs: row.markDefs ?? [],
+    children: (row.children ?? []).map((child) => ({
+      _type: "span",
+      _key: child._key,
+      text: child.text ?? "",
+      marks: child.marks ?? [],
+    })),
+  };
+}

@@ -59,17 +59,11 @@ You are acting as a High-End Creative Engineer and Frontend Architect pairing wi
 ## 2. Technical Stack & Strict Rules
 
 - **Package manager:** `npm` only. Never use `yarn`, `pnpm`, or `bun`.
-- **Framework:** Next.js (App Router) with React 19 and Server Components by default.
-- **Language:** 100% strict TypeScript (`strict: true`, `verbatimModuleSyntax: true`, `exactOptionalPropertyTypes: true`).
-- **Styling:** Tailwind CSS v4 (`@import "tailwindcss";` + `@theme { ... }` in `globals.css`).
-- **CMS:** Sanity.io (Studio + typed GROQ queries + Portable Text).
 - **Animations & 3D:** GSAP (`@gsap/react`), `motion` (`motion/react`), and Three.js / React Three Fiber (`@react-three/fiber`, `@react-three/drei`) for subtle, lightweight decorative accents.
 - **Hosting:** TBD (abstract deployment-specific assumptions; ensure compatibility with both Vercel and EU-hosted Node/Edge environments).
 
 ### TypeScript Specifics
 
-- Always use `import type` for types and interfaces (`verbatimModuleSyntax` compliance).
-- Never assign `undefined` explicitly to optional properties; omit the key or assign conditionally (`exactOptionalPropertyTypes` compliance).
 - Prefer `interface` for object shapes and `type` for unions.
 - No `any`, no `@ts-ignore` / `@ts-expect-error`, and no non-null assertions (`!`) without explicit approval.
 - Type all event handlers explicitly (e.g. `React.MouseEvent<HTMLButtonElement>`, `React.ChangeEvent<HTMLInputElement>`).
@@ -81,11 +75,6 @@ You are acting as a High-End Creative Engineer and Frontend Architect pairing wi
 - **Aesthetic:** Clean, bright editorial fintech aesthetic with soft mint-tinted off-white backgrounds, crisp white elevated cards, organic wave section transitions, rounded pill tags, and high-legibility tabular numbers (`tabular-nums`) for all financial data.
 - **Mode:** Light Mode primary interface, anchored by a deep dark-teal footer (`#064348`) and deep cyan high-contrast sections.
 - **Brand Palette Tokens (`@theme` in `globals.css`):**
-  - `--color-canvas: #f4f7f7` (soft off-white/mint page background → `bg-canvas`)
-  - `--color-surface: #ffffff` (elevated white cards, comparison matrix, input panels → `bg-surface`)
-  - `--color-surface-subtle: #e8f0f0` (tinted info boxes, secondary pills, chart containers → `bg-surface-subtle`)
-  - `--color-ink: #11181c` (primary dark charcoal text → `text-ink`)
-  - `--color-ink-muted: #5a6870` (secondary copy, metadata, captions → `text-ink-muted`)
   - `--color-brand-cyan: #0b6b73` (**Deep Cyan** — primary brand color, primary CTAs, active filter pills, keyword highlights, icons → `bg-brand-cyan`, `text-brand-cyan`)
   - `--color-brand-cyan-light: #15cad9` (**Light Cyan** — gradients only, always paired with `brand-cyan` / `brand-cyan-dark`, e.g. `bg-linear-to-r from-brand-cyan-light to-brand-cyan-dark`; never as a standalone text or background color)
   - `--color-brand-cyan-dark: #064348` (deep teal wave footer and high-contrast banner sections → `bg-brand-cyan-dark`)
@@ -116,15 +105,6 @@ Unlike a personal portfolio, `orryana.com` operates as a commercial German creat
 
 All editorial and comparison data is managed in **Sanity.io**:
 
-- **Core Sanity Document Types:**
-  - `post`: Title (with optional highlighted accent phrase), slug, category reference, publishedAt, readingTime, mainImage, summaryBox (_"Kurz erklärt"_), Portable Text `body`, relatedFaqs, SEO metadata.
-  - `category`: Title (`ETF`, `Aktien`, `Rente`, `Basiswissen`, `Broker`, `Sparen`), slug, description.
-  - `broker`: Name, slug, logo, badgeLabel (e.g. `"Sieger"`, `"Stark für ETF-Sparpläne"`, `"Mehr als ein Broker"`), badgeTone (`lemon` | `coral` | `cyan`), isWinner, ratingScore (e.g. `4.7`), starCount, depotName, depotFee, orderFee, etfSavingsPlanFee, filterTags (`Anfängerfreundlich`, `ETF-Sparplan`, `Kostenlos`), affiliateUrl, sortOrder.
-  - `faqItem`: Question, rich answer, optional CTA (`label` + `href`), contextTag (`home`, `depot`, `sparen`, `rechner`).
-  - `legalPage`: Slug (`impressum`, `datenschutz`), title, lastUpdated, structured Portable Text sections.
-  - `siteSettings`: Navigation links, Starter Guide CTA config, social URLs, global disclaimers, broker comparison header metadata.
-- **Portable Text Custom Blocks (for Single Post view):**
-  - Support rich inline blocks inside blog articles matching the Figma design: stat callout card (e.g. _"Nur 25% aller Frauen..."_), micro-savings visual card (_"5 € pro Woche = 260 € im Jahr"_), challenge/tip cards, embedded interactive calculator preview, and video/social embed block (gated behind cookie consent).
 - **Rules:**
   - Fetch Sanity data in Server Components using typed GROQ queries (`src/sanity/lib/queries.ts`).
   - Render all Sanity images through `@sanity/image-url` + `next/image` with proper `alt` text and responsive `sizes`.
@@ -132,41 +112,11 @@ All editorial and comparison data is managed in **Sanity.io**:
 
 ---
 
-## 4. Page & Route Architecture
-
-1. **`/` (Landingpage):**
-   - **Navbar:** `ORRYANA` logo (left), links `Wissen`, `Rechner`, `Vergleich`, `Über mich`, and outlined `Starter Guide` button with Bright Lemon `Gratis` badge (right). Mobile drawer below `lg`.
-   - **Hero:** Two-column layout — headline with Coral Red highlight (_"Vom Nullpunkt zum **sechsstelligen Aktiendepot**"_), subcopy, dual pill CTAs (`Depot vergleichen`, `Rechner ausprobieren`), and circular portrait of Orryana framed by floating feature badges.
-   - **Embedded Calculator (`Rechner: Vermögen`):** Interactive Zinseszins- / Sparplan-Rechner preview card directly on the homepage.
-   - **Editorial Preview (`Ratgeber: Finanzthemen`):** 3 latest/featured articles from Sanity + `Alle Artikel ->` CTA.
-   - **About Section (`Über mich: Orryana`):** Value proposition pillars (_Ehrlich statt kompliziert_, _Dein Tempo zählt_, _Fokus vor Trends_) + circular portrait.
-   - **Social Proof (`Orryana auf TikTok`):** Deep Cyan full-width section showcasing short-form video cards (consent-gated embed or local thumbnail link).
-   - **Newsletter Lead Magnet (`Geldwissen das in dein Leben passt. leicht.`):** Email signup form with DSGVO double-opt-in notice.
-   - **FAQ (`Deine Fragen. Meine Antworten.`):** Expandable accordion + portrait.
-   - **Wave Footer:** Organic SVG wave transition into `#064348` dark teal with 4-column navigation, social links, and `Cookie-Einstellungen` button.
-2. **`/wissen` (Blog Overview):**
-   - Header + interactive category filter pills (`Alle`, `ETF`, `Aktien`, `Rente`, `Basiswissen`, `Broker`, `Sparen`) + 3-column article grid with category pill and reading time (`X Min. Lesezeit`).
-3. **`/wissen/[slug]` (Single Blog Post):**
-   - Single-column focused reading layout, breadcrumb, share actions, highlighted title, hero image, `"Kurz erklärt"` takeaway box, Portable Text with custom fintech callouts, embedded calculator link/widget, Starter Guide banner, and topic-related FAQ accordion.
-4. **`/vergleich/depot` (Brokervergleich):**
-   - Breadcrumb (`Orryana > Brokervergleich`), title + date stamp, filter pills (`Alle`, `Anfängerfreundlich`, `ETF-Sparplan`, `Kostenlos`), editorial transparency card + Orryana portrait, responsive horizontal comparison matrix (`Anbieter`, `Testnote`, `Depot`, `Depotgebühr`, `Kosten pro Order`, `Ausführungskosten ETF-Sparplan`, `Zum Broker ->`), affiliate footnote, and `Depot: die am häufigsten gestellten Fragen` accordion.
-5. **`/rechner` & Dedicated Calculator Pages (`/rechner/zinseszinsrechner`, `/rechner/sparrechner`):**
-   - Dedicated SEO-friendly pages for the **Zinseszinsrechner** (Compound Interest) and **Spar-Rechner** (Savings Goal), plus a unified `/rechner` overview/switcher.
-6. **`/impressum` & `/datenschutz` (Legal Pages):**
-   - Clean editorial legal layout with breadcrumb, `Stand` date, and structured sections.
-
----
-
 ## 5. Interactive Financial Calculators Specification
 
 - **Pure Calculation Engine (`src/lib/calculations.ts`):**
-  - Strictly typed inputs and outputs (`YearlyDataPoint`, `CompoundCalculationResult`, `SavingsPlanCalculationResult`).
   - Use _vorschüssig_ (beginning-of-month) compounding logic for both forward compound interest (`calculateCompoundInterest`) and reverse monthly savings rate (`calculateSavingsPlan`).
   - Guard against `NaN`, division by zero (`interestRate === 0`), and `duration <= 0`.
-- **UI & Visualization:**
-  - Synchronized range sliders + direct numeric inputs with clamping on blur.
-  - German locale formatting (`Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 })`).
-  - Interactive area/line chart visualizing **Eingezahltes Kapital (Deposits)** vs. **Zinserträge (Interest)** over time, with hover tooltips and optional scenario comparison.
 
 ---
 

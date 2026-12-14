@@ -1,3 +1,5 @@
+import type { SanityImageData } from "@/sanity/lib/image";
+
 export type DataPoint<T> = { status: "pending" } | { status: "verified"; value: T };
 
 export interface BrokerFee {
@@ -18,6 +20,7 @@ export interface BrokerBadge {
 
 export interface BrokerLogo {
   initials: string;
+  image?: SanityImageData;
 }
 
 export interface Broker {
@@ -89,4 +92,9 @@ export interface BrokerComparisonContent {
   nonAdviceDisclaimer: string;
   pendingLabel: string;
   pendingLinkLabel: string;
+}
+
+export interface BrokerComparison {
+  brokers: readonly Broker[];
+  content: BrokerComparisonContent;
 }

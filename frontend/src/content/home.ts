@@ -4,7 +4,6 @@ import aboutPortrait from "@/assets/images/portraits/about.jpeg";
 import faqBackground from "@/assets/images/portraits/faq-background.jpg";
 import faqCutout from "@/assets/images/portraits/orryana_faq.png";
 import heroPortrait from "@/assets/images/portraits/hero.jpeg";
-import type { FaqEntry } from "@/components/faq/FaqAccordion";
 import { CALCULATOR_MODES } from "@/config/calculator";
 
 export type HeroBadgeIcon = "piggyBank" | "euro" | "growthChart";
@@ -61,7 +60,7 @@ export const HERO_CONTENT: HeroContent = {
     },
     {
       label: "Broker-Vergleich",
-      description: "Broker persönlich getestet",
+      description: "Depots im Überblick",
       href: "/vergleich/depot",
       icon: "euro",
       tone: "cyan",
@@ -206,7 +205,6 @@ export interface FaqSectionContent {
   background: StaticImageData;
   cutout: StaticImageData;
   cutoutAlt: string;
-  items: readonly FaqEntry[];
 }
 
 export const HOME_FAQ_CONTENT: FaqSectionContent = {
@@ -218,25 +216,4 @@ export const HOME_FAQ_CONTENT: FaqSectionContent = {
   background: faqBackground,
   cutout: faqCutout,
   cutoutAlt: "Orryana im korallroten Blazer, nachdenklich lächelnd mit der Hand am Kinn",
-  items: [
-    {
-      id: "startkapital",
-      question: "Muss ich viel Geld zum Starten haben?",
-      answer: "Nein. Schon mit kleinen monatlichen Beträgen kannst du langfristig investieren.",
-      cta: { label: "Erfahre mehr", href: CALCULATOR_MODES.compound.path },
-    },
-    {
-      id: "etf",
-      question: "Was ist ein ETF?",
-      answer:
-        "Ein ETF (Exchange Traded Fund) ist ein börsengehandelter Fonds, der einen Index wie den MSCI World nachbildet. Mit einem einzigen Wertpapier investierst du so breit gestreut in viele Unternehmen.",
-    },
-    {
-      id: "broker",
-      question: "Wie finde ich einen Broker?",
-      answer:
-        "Achte auf niedrige Kosten pro Order und für ETF-Sparpläne, eine Regulierung in der EU und eine App, mit der du gut zurechtkommst.",
-      cta: { label: "Zum Brokervergleich", href: "/vergleich/depot" },
-    },
-  ],
 };

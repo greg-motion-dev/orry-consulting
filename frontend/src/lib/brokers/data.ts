@@ -1,15 +1,22 @@
-import type { FaqEntry } from "@/components/faq/FaqAccordion";
-import { BROKERS, BROKER_COMPARISON_CONTENT, BROKER_FAQ_ITEMS } from "@/content/broker-comparison";
-import type { Broker, BrokerComparisonContent } from "@/lib/brokers/types";
+import { DEFAULT_BROKER_COMPARISON_CONTENT } from "@/content/broker-comparison";
+import { toBroker, toBrokerComparisonContent } from "@/lib/brokers/mappers";
+import type { BrokerComparison } from "@/lib/brokers/types";
+import { sanityFetch } from "@/sanity/lib/client";
+import { BROKER_COMPARISON_PAGE_QUERY, BROKERS_QUERY } from "@/sanity/lib/queries";
+import type { BROKER_COMPARISON_PAGE_QUERY_RESULT, BROKERS_QUERY_RESULT } from "@/sanity/types";
 
-export async function getBrokers(): Promise<readonly Broker[]> {
-  return [...BROKERS].sort((first, second) => first.sortOrder - second.sortOrder);
-}
-
-export async function getBrokerComparisonContent(): Promise<BrokerComparisonContent> {
-  return BROKER_COMPARISON_CONTENT;
-}
-
-export async function getBrokerFaqItems(): Promise<readonly FaqEntry[]> {
-  return BROKER_FAQ_ITEMS;
+export async function getBrokerComparison(): Promise<BrokerComparison> {
+  const [brokerRows, pageRow] = await Promise.all([
+    sanityFetch<BROKERS_QUERY_RESULT>({ query: BROKERS_QUERY, tags: ["broker"] }),
+    sanityFetch<BROKER_COMPARISON_PAGE_QUERY_RESULT>({
+      query: BROKER_COMPARISON_PAGE_QUERY,
+      tags: ["brokerComparisonPage"],
+    }),
+  ]);
+  const content = pageRow ? toBrokerComparisonContent(pageRow) : DEFAULT_BROKER_COMPARISON_CONTENT;
+  const publishable = {
+    ratings: content.ratingCriteria.status === "verified",
+    fees: content.lastUpdated.status === "verified",
+  };
+  return { content, brokers: brokerRows.map((row) => toBroker(row, publishable)) };
 }
