@@ -4,6 +4,7 @@ import * as m from "motion/react-m";
 import { useId, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowRightIcon, InfoCircleIcon, StarIcon } from "@/components/icons/Icons";
+import { SanityImage } from "@/components/sanity/SanityImage";
 import { calculateBeginnerAnnualCost, describeFee, formatFeeAmount } from "@/lib/brokers/costs";
 import type {
   Broker,
@@ -12,9 +13,11 @@ import type {
   BrokerComparisonRow,
   BrokerComparisonRowId,
   BrokerFilterOption,
+  BrokerLogo,
   DataPoint,
 } from "@/lib/brokers/types";
 import { formatNumber } from "@/lib/format";
+import { getCroppedAspectRatio } from "@/sanity/lib/image";
 
 interface BrokerComparisonProps {
   brokers: readonly Broker[];
@@ -29,6 +32,8 @@ const BADGE_TONE_CLASS: Record<BrokerBadgeTone, string> = {
 
 const AFFILIATE_LINK_REL = "sponsored nofollow noopener noreferrer";
 
+const NOTICE_CLASS = "rounded-3xl bg-surface p-8 text-center text-ink-muted shadow-sm ring-1 ring-ink/5";
+
 const COLUMN_CLASS = "min-w-[8.25rem] px-3 text-center align-middle sm:min-w-[9.5rem] sm:px-4 lg:min-w-[8.5rem]";
 
 function matchesFilter(broker: Broker, filterId: BrokerFilterOption["id"]): boolean {
@@ -42,6 +47,12 @@ export function BrokerComparison({ brokers, content }: BrokerComparisonProps) {
   const [activeFilter, setActiveFilter] = useState<BrokerFilterOption["id"]>("all");
   const visibleBrokers = brokers.filter((broker) => matchesFilter(broker, activeFilter));
   const activeFilterLabel = content.filters.find((filter) => filter.id === activeFilter)?.label ?? "";
+
+  if (brokers.length === 0) {
+    return (
+      <p className={NOTICE_CLASS}>Der Vergleich wird gerade vorbereitet. Die ersten Broker findest du hier in Kürze.</p>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -78,7 +89,7 @@ export function BrokerComparison({ brokers, content }: BrokerComparisonProps) {
       </div>
 
       {visibleBrokers.length === 0 ? (
-        <p className="rounded-3xl bg-surface p-8 text-center text-ink-muted shadow-sm ring-1 ring-ink/5">
+        <p className={NOTICE_CLASS}>
           Für „{activeFilterLabel}“ liegen noch keine geprüften Daten vor. Die Angaben zu den Brokern folgen in Kürze.
         </p>
       ) : (
@@ -129,12 +140,7 @@ function ComparisonTable({ brokers, content }: ComparisonTableProps) {
                       </span>
                     ) : null}
                     <span className="flex flex-col items-center gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="flex size-12 items-center justify-center rounded-xl bg-surface-subtle font-heading text-sm font-bold text-brand-cyan-dark"
-                      >
-                        {broker.logo.initials}
-                      </span>
+                      <BrokerLogoMark logo={broker.logo} />
                       {broker.name}
                     </span>
                   </th>
@@ -179,6 +185,34 @@ function ComparisonTable({ brokers, content }: ComparisonTableProps) {
         />
       </div>
     </div>
+  );
+}
+
+interface BrokerLogoMarkProps {
+  logo: BrokerLogo;
+}
+
+function BrokerLogoMark({ logo }: BrokerLogoMarkProps) {
+  if (!logo.image) {
+    return (
+      <span
+        aria-hidden="true"
+        className="flex size-12 items-center justify-center rounded-xl bg-surface-subtle font-heading text-sm font-bold text-brand-cyan-dark"
+      >
+        {logo.initials}
+      </span>
+    );
+  }
+  return (
+    <span className="flex h-12 w-24 items-center justify-center">
+      <SanityImage
+        image={logo.image}
+        alt=""
+        aspectRatio={getCroppedAspectRatio(logo.image)}
+        sizes="6rem"
+        className="size-full object-contain"
+      />
+    </span>
   );
 }
 

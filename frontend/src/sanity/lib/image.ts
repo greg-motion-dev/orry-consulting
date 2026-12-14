@@ -26,6 +26,34 @@ export interface SanityImageData {
   height: number;
 }
 
+interface SanityImageRow {
+  asset: { _ref: string } | null;
+  crop: SanityImageCropData | null;
+  hotspot: SanityImageHotspotData | null;
+  lqip: string | null;
+  dimensions: { width: number; height: number } | null;
+}
+
+export function toSanityImageData(row: SanityImageRow | null): SanityImageData | null {
+  if (!row?.asset || !row.dimensions) {
+    return null;
+  }
+  return {
+    assetRef: row.asset._ref,
+    crop: row.crop,
+    hotspot: row.hotspot,
+    lqip: row.lqip,
+    width: row.dimensions.width,
+    height: row.dimensions.height,
+  };
+}
+
+export function getCroppedAspectRatio({ width, height, crop }: SanityImageData): number {
+  const visibleWidth = width * (1 - (crop?.left ?? 0) - (crop?.right ?? 0));
+  const visibleHeight = height * (1 - (crop?.top ?? 0) - (crop?.bottom ?? 0));
+  return visibleWidth / visibleHeight;
+}
+
 interface CroppedImageUrlOptions {
   width: number;
   height: number;

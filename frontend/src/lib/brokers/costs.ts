@@ -3,8 +3,9 @@ import type { BrokerFee, DataPoint } from "@/lib/brokers/types";
 const EURO_WITH_CENTS = new Intl.NumberFormat("de-DE", {
   style: "currency",
   currency: "EUR",
-  minimumFractionDigits: 0,
+  minimumFractionDigits: 2,
   maximumFractionDigits: 2,
+  trailingZeroDisplay: "stripIfInteger",
 });
 
 const FEE_PERCENT = new Intl.NumberFormat("de-DE", {
@@ -27,15 +28,16 @@ export function applyFee(fee: BrokerFee, amount: number): number {
 }
 
 export function describeFee(fee: BrokerFee): string {
-  const parts = [formatFeeAmount(fee.fixed)];
-  if (fee.percent) {
-    parts.push(`+ ${formatFeePercent(fee.percent)}`);
-  }
+  const amounts = [
+    fee.fixed === 0 && fee.percent ? null : formatFeeAmount(fee.fixed),
+    fee.percent ? formatFeePercent(fee.percent) : null,
+  ].filter((amount): amount is string => amount !== null);
+  const price = amounts.join(" + ");
   const limits = [
     fee.min === undefined ? null : `min. ${formatFeeAmount(fee.min)}`,
     fee.max === undefined ? null : `max. ${formatFeeAmount(fee.max)}`,
   ].filter((limit): limit is string => limit !== null);
-  return limits.length > 0 ? `${parts.join(" ")} (${limits.join(", ")})` : parts.join(" ");
+  return limits.length > 0 ? `${price} (${limits.join(", ")})` : price;
 }
 
 export function calculateBeginnerAnnualCost(

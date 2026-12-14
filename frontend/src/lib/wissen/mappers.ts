@@ -1,16 +1,15 @@
-import type { PortableTextBlock } from "@portabletext/react";
 import type { CalculatorField, CalculatorMode, CalculatorValues } from "@/config/calculator";
-import type { SanityImageData } from "@/sanity/lib/image";
+import { toFaq } from "@/lib/faq/mappers";
+import { toTextBlock } from "@/lib/portable-text";
+import { toSanityImageData } from "@/sanity/lib/image";
 import type {
   ARTICLE_BY_SLUG_QUERY_RESULT,
   ARTICLE_SUMMARIES_QUERY_RESULT,
   CalculatorPreset,
-  CallToAction,
 } from "@/sanity/types";
 import type {
   Article,
   ArticleBodyNode,
-  ArticleFaq,
   ArticleImage,
   ArticleSummary,
   ArticleTitle,
@@ -20,17 +19,6 @@ type ArticleSummaryRow = ARTICLE_SUMMARIES_QUERY_RESULT[number];
 type ArticleRow = NonNullable<ARTICLE_BY_SLUG_QUERY_RESULT>;
 type ArticleBodyRow = ArticleRow["body"][number];
 type ArticleImageRow = ArticleSummaryRow["mainImage"];
-type ArticleFaqRow = NonNullable<ArticleRow["relatedFaqs"]>[number];
-
-interface TextBlockRow {
-  _type: "block";
-  _key: string;
-  style?: string;
-  listItem?: string;
-  level?: number;
-  markDefs?: { _key: string; _type: "link"; href: string }[];
-  children?: { _key: string; _type: "span"; text?: string; marks?: string[] }[];
-}
 
 const WORDS_PER_MINUTE = 200;
 
@@ -61,34 +49,11 @@ function toArticleTitle(title: string, highlight: string | null): ArticleTitle {
 }
 
 function toArticleImage(row: ArticleImageRow): ArticleImage {
-  if (!row?.asset?._ref || !row.dimensions) {
+  const image = toSanityImageData(row);
+  if (!image) {
     return { kind: "placeholder", alt: "" };
   }
-  const image: SanityImageData = {
-    assetRef: row.asset._ref,
-    crop: row.crop,
-    hotspot: row.hotspot,
-    lqip: row.lqip,
-    width: row.dimensions.width,
-    height: row.dimensions.height,
-  };
-  return { kind: "sanity", image, alt: row.alt ?? "", ...(row.credit ? { credit: row.credit } : {}) };
-}
-
-export function toTextBlock(row: TextBlockRow): PortableTextBlock {
-  return {
-    _type: "block",
-    _key: row._key,
-    style: row.style ?? "normal",
-    ...(row.listItem ? { listItem: row.listItem, level: row.level ?? 1 } : {}),
-    markDefs: row.markDefs ?? [],
-    children: (row.children ?? []).map((child) => ({
-      _type: "span",
-      _key: child._key,
-      text: child.text ?? "",
-      marks: child.marks ?? [],
-    })),
-  };
+  return { kind: "sanity", image, alt: row?.alt ?? "", ...(row?.credit ? { credit: row.credit } : {}) };
 }
 
 function toCalculatorPreset(preset: CalculatorPreset): { mode: CalculatorMode; values: Partial<CalculatorValues> } {
@@ -137,14 +102,6 @@ function toBodyNode(row: ArticleBodyRow): ArticleBodyNode {
   }
 }
 
-function toFaqCallToAction(cta: CallToAction | null): Pick<ArticleFaq, "cta"> {
-  return cta ? { cta: { label: cta.label, href: cta.href } } : {};
-}
-
-function toArticleFaq(row: ArticleFaqRow): ArticleFaq {
-  return { id: row.id, question: row.question, answer: row.answer.map(toTextBlock), ...toFaqCallToAction(row.cta) };
-}
-
 export function toArticleSummary(row: ArticleSummaryRow): ArticleSummary {
   return {
     slug: row.slug,
@@ -163,7 +120,7 @@ export function toArticle(row: ArticleRow): Article {
     summaryBox: row.summaryBox.map(toTextBlock),
     body: row.body.map(toBodyNode),
     faqTopic: row.faqTopic ?? "",
-    relatedFaqs: (row.relatedFaqs ?? []).map(toArticleFaq),
+    relatedFaqs: (row.relatedFaqs ?? []).map(toFaq),
     metaTitle: row.seo?.metaTitle ?? null,
     metaDescription: row.seo?.metaDescription ?? null,
   };

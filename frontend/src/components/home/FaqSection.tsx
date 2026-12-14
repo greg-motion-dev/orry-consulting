@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { FaqAccordion } from "@/components/faq/FaqAccordion";
+import { FaqList } from "@/components/faq/FaqList";
 import { NEWSLETTER_SPLIT_LEFT_WIDTH_CLASS } from "@/components/home/home-layout";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
 import { HOME_FAQ_CONTENT } from "@/content/home";
+import { getFaqsByContext } from "@/lib/faq/data";
 
 const FAQ_BACKGROUND_LAYER_CLASS = "object-cover object-[70%_center] lg:object-[15%_center]";
 
@@ -15,9 +16,9 @@ const FAQ_CUTOUT_MOBILE_CLASS = `absolute bottom-0 right-[8%] h-[85%] w-auto sm:
 
 const FAQ_CUTOUT_DESKTOP_CLASS = `hidden shrink-0 self-end lg:mr-[2%] lg:ml-auto lg:-mb-64 lg:block lg:w-[22.5rem] xl:mr-[5%] xl:w-[25.5rem] 2xl:w-[28.5rem] 3xl:w-[34.5rem] ${FAQ_CUTOUT_FADE_CLASS}`;
 
-export function FaqSection() {
+export async function FaqSection() {
   const content = HOME_FAQ_CONTENT;
-  const [firstItem] = content.items;
+  const faqs = await getFaqsByContext("home");
 
   return (
     <section
@@ -58,7 +59,7 @@ export function FaqSection() {
               <p className="font-heading text-xl font-medium text-ink sm:text-2xl">{content.lead}</p>
               <p className="max-w-xl leading-relaxed text-ink-muted lg:text-ink">{content.body}</p>
             </div>
-            <FaqAccordion items={content.items} {...(firstItem ? { defaultOpenId: firstItem.id } : {})} />
+            <FaqList faqs={faqs} />
           </div>
           <Image
             src={content.cutout}

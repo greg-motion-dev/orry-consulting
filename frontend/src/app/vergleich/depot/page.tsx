@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import heroPortrait from "@/assets/images/portraits/hero.jpeg";
 import { BrokerComparison } from "@/components/broker/BrokerComparison";
-import { FaqAccordion } from "@/components/faq/FaqAccordion";
+import { FaqList } from "@/components/faq/FaqList";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
-import { getBrokerComparisonContent, getBrokerFaqItems, getBrokers } from "@/lib/brokers/data";
+import { getBrokerComparison } from "@/lib/brokers/data";
 import type { BrokerComparisonContent } from "@/lib/brokers/types";
+import { getFaqsByContext } from "@/lib/faq/data";
 
 export const metadata: Metadata = {
   title: "Brokervergleich: Depots im Überblick",
@@ -15,9 +16,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/vergleich/depot" },
 };
 
-const LAST_UPDATED_FORMAT = new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long", year: "numeric" });
+const LAST_UPDATED_FORMAT = new Intl.DateTimeFormat("de-DE", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
-const SUBTITLE_MONTH_FORMAT = new Intl.DateTimeFormat("de-DE", { month: "2-digit", year: "numeric" });
+const SUBTITLE_MONTH_FORMAT = new Intl.DateTimeFormat("de-DE", {
+  month: "2-digit",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 function formatLastUpdated(content: BrokerComparisonContent): string {
   return content.lastUpdated.status === "verified"
@@ -32,12 +42,7 @@ function formatSubtitle(content: BrokerComparisonContent): string {
 }
 
 export default async function BrokerComparisonPage() {
-  const [brokers, content, faqItems] = await Promise.all([
-    getBrokers(),
-    getBrokerComparisonContent(),
-    getBrokerFaqItems(),
-  ]);
-  const [firstFaq] = faqItems;
+  const [{ brokers, content }, faqs] = await Promise.all([getBrokerComparison(), getFaqsByContext("depot")]);
   const lastUpdated = formatLastUpdated(content);
 
   return (
@@ -119,15 +124,17 @@ export default async function BrokerComparisonPage() {
         )}
       </section>
 
-      <section aria-labelledby="broker-faq-heading" className="mx-auto flex w-full max-w-3xl flex-col gap-8">
-        <h2
-          id="broker-faq-heading"
-          className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl"
-        >
-          <span className="text-brand-cyan">Depot:</span> die am häufigsten gestellten Fragen
-        </h2>
-        <FaqAccordion items={faqItems} {...(firstFaq ? { defaultOpenId: firstFaq.id } : {})} />
-      </section>
+      {faqs.length > 0 ? (
+        <section aria-labelledby="broker-faq-heading" className="mx-auto flex w-full max-w-3xl flex-col gap-8">
+          <h2
+            id="broker-faq-heading"
+            className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl"
+          >
+            <span className="text-brand-cyan">Depot:</span> die am häufigsten gestellten Fragen
+          </h2>
+          <FaqList faqs={faqs} />
+        </section>
+      ) : null}
     </div>
   );
 }

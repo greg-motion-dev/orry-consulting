@@ -880,3 +880,134 @@ export type WISSEN_SETTINGS_QUERY_RESULT =
       } | null;
     }
   | null;
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: FAQS_BY_CONTEXT_QUERY
+// Query: *[_type == "faqItem" && $context in contexts] | order(sortOrder asc, question asc) { "id": _id, question, answer, cta }
+export type FAQS_BY_CONTEXT_QUERY_RESULT = Array<{
+  id: string;
+  question: string;
+  answer: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: "bullet";
+    markDefs?: Array<{
+      href: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  cta: CallToAction | null;
+}>;
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: BROKERS_QUERY
+// Query: *[_type == "broker" && defined(slug.current)] | order(sortOrder asc, name asc) {  "id": _id,  "slug": slug.current,  name,  depotName,  initials,  "logo": logo{  asset,  crop,  hotspot,  alt,  credit,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{ width, height }},  badge,  isWinner,  rating,  depotFee,  orderFee,  etfSavingsPlanFee,  goodFor,  filterTags,  affiliateUrl,  sortOrder}
+export type BROKERS_QUERY_RESULT = Array<{
+  id: string;
+  slug: string;
+  name: string;
+  depotName: string;
+  initials: string;
+  logo: {
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    alt: string | null;
+    credit: string | null;
+    lqip: string | null;
+    dimensions: {
+      width: number;
+      height: number;
+    } | null;
+  } | null;
+  badge: {
+    label: string;
+    tone: "coral" | "cyan" | "lemon";
+  } | null;
+  isWinner: boolean | null;
+  rating: number | null;
+  depotFee: BrokerFee | null;
+  orderFee: BrokerFee | null;
+  etfSavingsPlanFee: BrokerFee | null;
+  goodFor: string | null;
+  filterTags: Array<string> | null;
+  affiliateUrl: string | null;
+  sortOrder: number;
+}>;
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: BROKER_COMPARISON_PAGE_QUERY
+// Query: *[_type == "brokerComparisonPage" && _id == "brokerComparisonPage"][0] {  title,  titleHighlight,  subtitle,  intro,  editorialCard,  lastUpdated,  filterLabels,  rows,  beginnerMonthlyContribution,  pendingLabel,  pendingLinkLabel,  methodology,  ratingCriteria,  affiliateDisclosure,  nonAdviceDisclaimer}
+export type BROKER_COMPARISON_PAGE_QUERY_RESULT = {
+  title: string;
+  titleHighlight: string;
+  subtitle: string | null;
+  intro: string | null;
+  editorialCard: {
+    title: string;
+    points: Array<string>;
+  } | null;
+  lastUpdated: string | null;
+  filterLabels: {
+    all: string;
+    beginnerFriendly: string;
+    etfSavingsPlan: string;
+    free: string;
+  } | null;
+  rows: {
+    rating?: {
+      label: string;
+      explanation: string;
+    };
+    depot?: {
+      label: string;
+      explanation: string;
+    };
+    depotFee?: {
+      label: string;
+      explanation: string;
+    };
+    orderFee?: {
+      label: string;
+      explanation: string;
+    };
+    etfSavingsPlanFee?: {
+      label: string;
+      explanation: string;
+    };
+    beginnerAnnualCost?: {
+      label: string;
+      explanation: string;
+    };
+    goodFor?: {
+      label: string;
+      explanation: string;
+    };
+  } | null;
+  beginnerMonthlyContribution: number;
+  pendingLabel: string;
+  pendingLinkLabel: string;
+  methodology: {
+    title: string;
+    intro?: string;
+    pendingNotice?: string;
+  } | null;
+  ratingCriteria: Array<{
+    title: string;
+    description?: string;
+    weightPercent: number;
+    _type: "ratingCriterion";
+    _key: string;
+  }> | null;
+  affiliateDisclosure: string;
+  nonAdviceDisclaimer: string;
+} | null;

@@ -1,6 +1,6 @@
 import type { PortableTextBlock } from "@portabletext/react";
-import type { FaqCallToAction } from "@/components/faq/FaqAccordion";
 import type { CalculatorMode, CalculatorValues } from "@/config/calculator";
+import type { Faq } from "@/lib/faq/types";
 import type { SanityImageData } from "@/sanity/lib/image";
 
 export interface Category {
@@ -86,18 +86,11 @@ export interface ArticleSummary {
   readingTimeMinutes: number;
 }
 
-export interface ArticleFaq {
-  id: string;
-  question: string;
-  answer: PortableTextBlock[];
-  cta?: FaqCallToAction;
-}
-
 export interface Article extends ArticleSummary {
   summaryBox: PortableTextBlock[];
   body: ArticleBodyNode[];
   faqTopic: string;
-  relatedFaqs: readonly ArticleFaq[];
+  relatedFaqs: readonly Faq[];
   metaTitle: string | null;
   metaDescription: string | null;
 }
