@@ -90,3 +90,29 @@ export const BROKER_COMPARISON_PAGE_QUERY = defineQuery(`*[_type == "brokerCompa
   affiliateDisclosure,
   nonAdviceDisclaimer
 }`);
+
+export const HOME_PAGE_QUERY = defineQuery(`{
+  "page": *[_type == "homePage" && _id == "homePage"][0] {
+    hero { ..., "portrait": portrait${IMAGE_PROJECTION} },
+    calculator,
+    ratgeber,
+    about { ..., "portrait": portrait${IMAGE_PROJECTION} },
+    tiktok,
+    newsletter { ..., "illustration": illustration${IMAGE_PROJECTION} },
+    faq { ..., "background": background${IMAGE_PROJECTION}, "cutout": cutout${IMAGE_PROJECTION} }
+  },
+  "tiktokProfileUrl": *[_type == "siteSettings" && _id == "siteSettings"][0].socialLinks.tiktok
+}`);
+
+export const LEGAL_PAGE_QUERY = defineQuery(`{
+  "page": *[_type == "legalPage" && _id == $id][0] {
+    title,
+    subtitle,
+    metaDescription,
+    lastUpdated,
+    isDraft,
+    hasNumberedSections,
+    sections[] { title, "anchor": anchor.current, body }
+  },
+  "legalEntity": *[_type == "siteSettings" && _id == "siteSettings"][0].legalEntity
+}`);

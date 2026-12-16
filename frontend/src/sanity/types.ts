@@ -1011,3 +1011,191 @@ export type BROKER_COMPARISON_PAGE_QUERY_RESULT = {
   affiliateDisclosure: string;
   nonAdviceDisclaimer: string;
 } | null;
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: HOME_PAGE_QUERY
+// Query: {  "page": *[_type == "homePage" && _id == "homePage"][0] {    hero { ..., "portrait": portrait{  asset,  crop,  hotspot,  alt,  credit,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{ width, height }} },    calculator,    ratgeber,    about { ..., "portrait": portrait{  asset,  crop,  hotspot,  alt,  credit,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{ width, height }} },    tiktok,    newsletter { ..., "illustration": illustration{  asset,  crop,  hotspot,  alt,  credit,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{ width, height }} },    faq { ..., "background": background{  asset,  crop,  hotspot,  alt,  credit,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{ width, height }}, "cutout": cutout{  asset,  crop,  hotspot,  alt,  credit,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{ width, height }} }  },  "tiktokProfileUrl": *[_type == "siteSettings" && _id == "siteSettings"][0].socialLinks.tiktok}
+export type HOME_PAGE_QUERY_RESULT = {
+  page: {
+    hero: {
+      headlineStart: string;
+      headlineHighlight: string;
+      headlineEnd?: string;
+      lead?: string;
+      body?: string;
+      primaryCta: CallToAction;
+      secondaryCta?: CallToAction;
+      portrait: {
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        alt: string | null;
+        credit: string | null;
+        lqip: string | null;
+        dimensions: {
+          width: number;
+          height: number;
+        } | null;
+      };
+      badges?: Array<{
+        label: string;
+        description?: string;
+        href: string;
+        icon: "euro" | "growthChart" | "piggyBank";
+        tone: "coral" | "cyan";
+        position: "bottomRight" | "middleLeft" | "topRight";
+        _type: "heroBadge";
+        _key: string;
+      }>;
+    } | null;
+    calculator: {
+      headingPrefix: string;
+      intro?: Array<string>;
+    } | null;
+    ratgeber: {
+      heading: SectionHeading;
+      intro?: string;
+      allArticlesCta: CallToAction;
+    } | null;
+    about: {
+      heading: SectionHeading;
+      intro?: string;
+      pillars?: Array<{
+        icon: "clock" | "heart" | "star";
+        title: string;
+        text: string;
+        _type: "aboutPillar";
+        _key: string;
+      }>;
+      portrait: {
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        alt: string | null;
+        credit: string | null;
+        lqip: string | null;
+        dimensions: {
+          width: number;
+          height: number;
+        } | null;
+      };
+    } | null;
+    tiktok: {
+      title: string;
+      intro?: string;
+      username: string;
+      moreVideosLabel: string;
+    } | null;
+    newsletter: {
+      badge?: string;
+      headline: string;
+      headlineHighlight?: string;
+      lead?: string;
+      emailLabel: string;
+      emailPlaceholder?: string;
+      submitLabel: string;
+      reassurance?: string;
+      doubleOptInNotice: string;
+      comingSoonNotice?: string;
+      illustration: {
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        alt: string | null;
+        credit: string | null;
+        lqip: string | null;
+        dimensions: {
+          width: number;
+          height: number;
+        } | null;
+      } | null;
+    } | null;
+    faq: {
+      headlineFirstLine: string;
+      headlineSecondLinePrefix: string;
+      headlineHighlight: string;
+      lead?: string;
+      body?: string;
+      background: {
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        alt: string | null;
+        credit: string | null;
+        lqip: string | null;
+        dimensions: {
+          width: number;
+          height: number;
+        } | null;
+      } | null;
+      cutout: {
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        alt: string | null;
+        credit: string | null;
+        lqip: string | null;
+        dimensions: {
+          width: number;
+          height: number;
+        } | null;
+      } | null;
+    } | null;
+  } | null;
+  tiktokProfileUrl: string | null;
+};
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: LEGAL_PAGE_QUERY
+// Query: {  "page": *[_type == "legalPage" && _id == $id][0] {    title,    subtitle,    metaDescription,    lastUpdated,    isDraft,    hasNumberedSections,    sections[] { title, "anchor": anchor.current, body }  },  "legalEntity": *[_type == "siteSettings" && _id == "siteSettings"][0].legalEntity}
+export type LEGAL_PAGE_QUERY_RESULT = {
+  page: {
+    title: string;
+    subtitle: string | null;
+    metaDescription: string;
+    lastUpdated: string;
+    isDraft: boolean;
+    hasNumberedSections: boolean | null;
+    sections: Array<{
+      title: string;
+      anchor: string;
+      body: Array<
+        | ({
+            _key: string;
+          } & ConsentServices)
+        | ({
+            _key: string;
+          } & LegalDetails)
+        | {
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet";
+            markDefs?: Array<{
+              href: string;
+              _type: "link";
+              _key: string;
+            }>;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }
+      >;
+    }>;
+  } | null;
+  legalEntity: {
+    name?: string;
+    address?: string;
+    email?: string;
+    phone?: string;
+    vatId?: string;
+    hostingProvider?: string;
+    serverLocation?: string;
+    logRetention?: string;
+    analyticsRetention?: string;
+  } | null;
+};

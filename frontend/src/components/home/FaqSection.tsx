@@ -1,11 +1,11 @@
-import Image from "next/image";
 import { FaqList } from "@/components/faq/FaqList";
+import { HomeImage } from "@/components/home/HomeImage";
 import { NEWSLETTER_SPLIT_LEFT_WIDTH_CLASS } from "@/components/home/home-layout";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
-import { HOME_FAQ_CONTENT } from "@/content/home";
+import type { FaqSectionContent } from "@/content/home";
 import { getFaqsByContext } from "@/lib/faq/data";
 
-const FAQ_BACKGROUND_LAYER_CLASS = "object-cover object-[70%_center] lg:object-[15%_center]";
+const FAQ_BACKGROUND_LAYER_CLASS = "absolute inset-0 size-full object-cover object-[70%_center] lg:object-[15%_center]";
 
 const FAQ_READABILITY_GRADIENT_CLASS =
   "bg-linear-to-b from-surface-subtle to-transparent to-35% lg:bg-linear-to-r lg:from-white/90 lg:via-white/65 lg:via-45% lg:to-transparent lg:to-75%";
@@ -16,8 +16,11 @@ const FAQ_CUTOUT_MOBILE_CLASS = `absolute bottom-0 right-[8%] h-[85%] w-auto sm:
 
 const FAQ_CUTOUT_DESKTOP_CLASS = `hidden shrink-0 self-end lg:mr-[2%] lg:ml-auto lg:-mb-64 lg:block lg:w-[22.5rem] xl:mr-[5%] xl:w-[25.5rem] 2xl:w-[28.5rem] 3xl:w-[34.5rem] ${FAQ_CUTOUT_FADE_CLASS}`;
 
-export async function FaqSection() {
-  const content = HOME_FAQ_CONTENT;
+interface FaqSectionProps {
+  content: FaqSectionContent;
+}
+
+export async function FaqSection({ content }: FaqSectionProps) {
   const faqs = await getFaqsByContext("home");
 
   return (
@@ -26,18 +29,12 @@ export async function FaqSection() {
       className="relative isolate -mb-40 flex flex-col overflow-hidden bg-surface-subtle sm:-mb-48 lg:-mb-56 lg:block"
     >
       <div className="relative order-last aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-0 lg:-z-10 lg:order-none lg:aspect-auto">
-        <Image
-          src={content.background}
-          alt=""
-          placeholder="blur"
-          sizes="100vw"
-          fill
-          className={FAQ_BACKGROUND_LAYER_CLASS}
-        />
+        <HomeImage source={content.background} alt="" sizes="100vw" className={FAQ_BACKGROUND_LAYER_CLASS} />
         <div aria-hidden="true" className={`absolute inset-0 ${FAQ_READABILITY_GRADIENT_CLASS}`} />
-        <Image
-          src={content.cutout}
+        <HomeImage
+          source={content.cutout}
           alt=""
+          isTransparent
           sizes="(min-width: 640px) 40vw, 60vw"
           className={FAQ_CUTOUT_MOBILE_CLASS}
         />
@@ -56,14 +53,19 @@ export async function FaqSection() {
                 {content.headlineSecondLinePrefix}{" "}
                 <span className="text-brand-cyan">{content.headlineHighlight}</span>
               </h2>
-              <p className="font-heading text-xl font-medium text-ink sm:text-2xl">{content.lead}</p>
-              <p className="max-w-xl leading-relaxed text-ink-muted lg:text-ink">{content.body}</p>
+              {content.lead ? (
+                <p className="font-heading text-xl font-medium text-ink sm:text-2xl">{content.lead}</p>
+              ) : null}
+              {content.body ? (
+                <p className="max-w-xl leading-relaxed text-ink-muted lg:text-ink">{content.body}</p>
+              ) : null}
             </div>
             <FaqList faqs={faqs} />
           </div>
-          <Image
-            src={content.cutout}
+          <HomeImage
+            source={content.cutout}
             alt={content.cutoutAlt}
+            isTransparent
             sizes="(min-width: 2200px) 34.5rem, (min-width: 1536px) 28.5rem, 25.5rem"
             className={FAQ_CUTOUT_DESKTOP_CLASS}
           />

@@ -1,10 +1,12 @@
 import { HomeCalculatorPanel } from "@/components/home/HomeCalculatorPanel";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
-import { HOME_CALCULATOR_CONTENT } from "@/content/home";
+import type { HomeCalculatorContent } from "@/content/home";
 
-export function HomeCalculatorSection() {
-  const content = HOME_CALCULATOR_CONTENT;
+interface HomeCalculatorSectionProps {
+  content: HomeCalculatorContent;
+}
 
+export function HomeCalculatorSection({ content }: HomeCalculatorSectionProps) {
   return (
     <section
       id="rechner"

@@ -3,13 +3,16 @@ import { ArrowRightIcon } from "@/components/icons/Icons";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ArticleCard } from "@/components/wissen/ArticleCard";
-import { RATGEBER_CONTENT } from "@/content/home";
+import type { RatgeberContent } from "@/content/home";
 import { getCategories, getLatestArticleSummaries } from "@/lib/wissen/data";
 
 const RATGEBER_ARTICLE_COUNT = 3;
 
-export async function RatgeberSection() {
-  const content = RATGEBER_CONTENT;
+interface RatgeberSectionProps {
+  content: RatgeberContent;
+}
+
+export async function RatgeberSection({ content }: RatgeberSectionProps) {
   const [articles, categories] = await Promise.all([
     getLatestArticleSummaries(RATGEBER_ARTICLE_COUNT),
     getCategories(),
@@ -25,7 +28,7 @@ export async function RatgeberSection() {
       className={`${PAGE_CONTAINER_CLASS} flex flex-col gap-10 py-16 lg:gap-12 lg:py-24`}
     >
       <SectionHeading id="ratgeber-heading" heading={content.heading}>
-        <p className="leading-relaxed text-ink-muted 3xl:text-lg">{content.intro}</p>
+        {content.intro ? <p className="leading-relaxed text-ink-muted 3xl:text-lg">{content.intro}</p> : null}
       </SectionHeading>
 
       <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 xl:gap-12">
