@@ -1,44 +1,62 @@
 import { TEXT_LINK_CLASS } from "@/components/consent/consent-styles";
-import type { LegalDetail } from "@/lib/legal/types";
+import type { LegalDetailField, LegalEntity } from "@/lib/legal/types";
 
-function LegalDetailValue({ detail }: { detail: LegalDetail }) {
-  if (detail.value === null) {
+const LEGAL_DETAIL_LABELS: Record<LegalDetailField, string> = {
+  name: "Name",
+  address: "Anschrift",
+  email: "E-Mail",
+  phone: "Telefon",
+  vatId: "USt-IdNr. gemäß § 27a UStG",
+  hostingProvider: "Hosting-Anbieter",
+  serverLocation: "Serverstandort",
+  logRetention: "Speicherdauer der Logfiles",
+  analyticsRetention: "Speicherdauer in Google Analytics",
+};
+
+interface LegalDetailValueProps {
+  field: LegalDetailField;
+  value: string | undefined;
+}
+
+function LegalDetailValue({ field, value }: LegalDetailValueProps) {
+  if (!value) {
     return (
       <span className="inline-block rounded-full bg-surface-subtle px-3 py-0.5 text-sm font-medium text-brand-cyan-dark">
         Angabe folgt
       </span>
     );
   }
-  switch (detail.kind) {
+  switch (field) {
     case "email":
       return (
-        <a href={`mailto:${detail.value}`} className={TEXT_LINK_CLASS}>
-          {detail.value}
+        <a href={`mailto:${value}`} className={TEXT_LINK_CLASS}>
+          {value}
         </a>
       );
     case "phone":
       return (
-        <a href={`tel:${detail.value.replace(/[^+\d]/g, "")}`} className={TEXT_LINK_CLASS}>
-          {detail.value}
+        <a href={`tel:${value.replace(/[^+\d]/g, "")}`} className={TEXT_LINK_CLASS}>
+          {value}
         </a>
       );
-    case "text":
-      return <span className="whitespace-pre-line">{detail.value}</span>;
+    default:
+      return <span className="whitespace-pre-line">{value}</span>;
   }
 }
 
 interface LegalDetailsProps {
-  details: readonly LegalDetail[];
+  details: readonly LegalDetailField[];
+  legalEntity: LegalEntity;
 }
 
-export function LegalDetails({ details }: LegalDetailsProps) {
+export function LegalDetails({ details, legalEntity }: LegalDetailsProps) {
   return (
     <dl className="my-4 flex flex-col gap-3">
-      {details.map((detail) => (
-        <div key={detail.label} className="grid gap-1 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-4">
-          <dt className="text-ink-muted">{detail.label}</dt>
+      {details.map((field) => (
+        <div key={field} className="grid gap-1 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-4">
+          <dt className="text-ink-muted">{LEGAL_DETAIL_LABELS[field]}</dt>
           <dd className="break-words text-ink">
-            <LegalDetailValue detail={detail} />
+            <LegalDetailValue field={field} value={legalEntity[field]} />
           </dd>
         </div>
       ))}

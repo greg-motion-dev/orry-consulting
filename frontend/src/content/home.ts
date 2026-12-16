@@ -5,6 +5,9 @@ import faqBackground from "@/assets/images/portraits/faq-background.jpg";
 import faqCutout from "@/assets/images/portraits/orryana_faq.png";
 import heroPortrait from "@/assets/images/portraits/hero.jpeg";
 import { CALCULATOR_MODES } from "@/config/calculator";
+import type { SanityImageData } from "@/sanity/lib/image";
+
+export type HomeImageSource = StaticImageData | SanityImageData;
 
 export type HeroBadgeIcon = "piggyBank" | "euro" | "growthChart";
 
@@ -33,8 +36,8 @@ export interface HeroContent {
   lead: string;
   body: string;
   primaryCta: HeroCallToAction;
-  secondaryCta: HeroCallToAction;
-  portrait: StaticImageData;
+  secondaryCta: HeroCallToAction | null;
+  portrait: HomeImageSource;
   portraitAlt: string;
   badges: readonly HeroBadge[];
 }
@@ -122,7 +125,7 @@ export interface AboutContent {
   heading: SectionHeadingContent;
   intro: string;
   pillars: readonly AboutPillar[];
-  portrait: StaticImageData;
+  portrait: HomeImageSource;
   portraitAlt: string;
 }
 
@@ -178,7 +181,7 @@ export interface NewsletterContent {
   reassurance: string;
   doubleOptInNotice: string;
   comingSoonNotice: string;
-  illustration: StaticImageData;
+  illustration: HomeImageSource;
 }
 
 export const NEWSLETTER_CONTENT: NewsletterContent = {
@@ -202,8 +205,8 @@ export interface FaqSectionContent {
   headlineHighlight: string;
   lead: string;
   body: string;
-  background: StaticImageData;
-  cutout: StaticImageData;
+  background: HomeImageSource;
+  cutout: HomeImageSource;
   cutoutAlt: string;
 }
 

@@ -2,16 +2,23 @@ import type { PortableTextBlock } from "@portabletext/react";
 
 export type LegalPageSlug = "impressum" | "datenschutz";
 
-export interface LegalDetail {
-  label: string;
-  value: string | null;
-  kind: "text" | "email" | "phone";
-}
+export type LegalDetailField =
+  | "name"
+  | "address"
+  | "email"
+  | "phone"
+  | "vatId"
+  | "hostingProvider"
+  | "serverLocation"
+  | "logRetention"
+  | "analyticsRetention";
+
+export type LegalEntity = Partial<Record<LegalDetailField, string>>;
 
 export interface LegalDetailsBlock {
   _type: "legalDetails";
   _key: string;
-  details: readonly LegalDetail[];
+  details: readonly LegalDetailField[];
 }
 
 export interface ConsentServicesBlock {
@@ -28,8 +35,7 @@ export interface LegalSection {
   body: readonly LegalBodyNode[];
 }
 
-export interface LegalPage {
-  slug: LegalPageSlug;
+export interface LegalPageContent {
   title: string;
   subtitle: string | null;
   metaDescription: string;
@@ -37,4 +43,8 @@ export interface LegalPage {
   isDraft: boolean;
   hasNumberedSections: boolean;
   sections: readonly LegalSection[];
+}
+
+export interface LegalPage extends LegalPageContent {
+  legalEntity: LegalEntity;
 }

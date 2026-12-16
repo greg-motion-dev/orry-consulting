@@ -1,4 +1,13 @@
-export const CONTENT_TAGS = ["post", "category", "faqItem", "broker", "brokerComparisonPage", "siteSettings"] as const;
+export const CONTENT_TAGS = [
+  "post",
+  "category",
+  "faqItem",
+  "broker",
+  "brokerComparisonPage",
+  "homePage",
+  "legalPage",
+  "siteSettings",
+] as const;
 
 export type ContentTag = (typeof CONTENT_TAGS)[number];
 

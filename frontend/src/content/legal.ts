@@ -1,35 +1,11 @@
 import { bulletBlock, textBlock } from "@/lib/portable-text";
 import type { SpanInput } from "@/lib/portable-text";
-import type { LegalBodyNode, LegalDetail, LegalPage, LegalPageSlug, LegalSection } from "@/lib/legal/types";
-
-interface LegalEntity {
-  name: string | null;
-  address: string | null;
-  email: string | null;
-  phone: string | null;
-  vatId: string | null;
-  hostingProvider: string | null;
-  serverLocation: string | null;
-  logRetention: string | null;
-  analyticsRetention: string | null;
-}
-
-const LEGAL_ENTITY: LegalEntity = {
-  name: null,
-  address: null,
-  email: null,
-  phone: null,
-  vatId: null,
-  hostingProvider: null,
-  serverLocation: null,
-  logRetention: null,
-  analyticsRetention: null,
-};
+import type { LegalBodyNode, LegalDetailField, LegalPageContent, LegalPageSlug, LegalSection } from "@/lib/legal/types";
 
 type SectionInput =
   | { type: "paragraph"; spans: readonly SpanInput[] }
   | { type: "bullets"; items: readonly string[] }
-  | { type: "details"; details: readonly LegalDetail[] }
+  | { type: "details"; details: readonly LegalDetailField[] }
   | { type: "consentServices"; buttonLabel: string };
 
 function paragraph(...spans: readonly SpanInput[]): SectionInput {
@@ -40,12 +16,8 @@ function bullets(...items: readonly string[]): SectionInput {
   return { type: "bullets", items };
 }
 
-function details(...entries: readonly LegalDetail[]): SectionInput {
+function details(...entries: readonly LegalDetailField[]): SectionInput {
   return { type: "details", details: entries };
-}
-
-function detail(label: string, value: string | null, kind: LegalDetail["kind"] = "text"): LegalDetail {
-  return { label, value, kind };
 }
 
 function toBodyNodes(input: SectionInput, key: string): LegalBodyNode[] {
@@ -65,13 +37,7 @@ function section(id: string, title: string, ...inputs: readonly SectionInput[]):
   return { id, title, body: inputs.flatMap((input, index) => toBodyNodes(input, `${id}-${index}`)) };
 }
 
-const NAME_DETAIL = detail("Name", LEGAL_ENTITY.name);
-const ADDRESS_DETAIL = detail("Anschrift", LEGAL_ENTITY.address);
-const EMAIL_DETAIL = detail("E-Mail", LEGAL_ENTITY.email, "email");
-const PHONE_DETAIL = detail("Telefon", LEGAL_ENTITY.phone, "phone");
-
-const IMPRINT: LegalPage = {
-  slug: "impressum",
+const IMPRINT: LegalPageContent = {
   title: "Impressum",
   subtitle: "Angaben gemäß § 5 DDG",
   metaDescription: "Impressum und Anbieterkennzeichnung von Orryana.",
@@ -79,18 +45,18 @@ const IMPRINT: LegalPage = {
   isDraft: true,
   hasNumberedSections: false,
   sections: [
-    section("anbieter", "Anbieter", details(NAME_DETAIL, ADDRESS_DETAIL)),
-    section("kontakt", "Kontakt", details(EMAIL_DETAIL, PHONE_DETAIL)),
+    section("anbieter", "Anbieter", details("name", "address")),
+    section("kontakt", "Kontakt", details("email", "phone")),
     section(
       "umsatzsteuer",
       "Umsatzsteuer-Identifikationsnummer",
-      details(detail("USt-IdNr. gemäß § 27a UStG", LEGAL_ENTITY.vatId)),
+      details("vatId"),
     ),
     section(
       "redaktion",
       "Redaktionell verantwortlich",
       paragraph("Verantwortlich für journalistisch-redaktionelle Inhalte gemäß § 18 Abs. 2 MStV:"),
-      details(NAME_DETAIL, ADDRESS_DETAIL),
+      details("name", "address"),
     ),
     section(
       "keine-anlageberatung",
@@ -138,8 +104,7 @@ const IMPRINT: LegalPage = {
   ],
 };
 
-const PRIVACY_POLICY: LegalPage = {
-  slug: "datenschutz",
+const PRIVACY_POLICY: LegalPageContent = {
   title: "Datenschutzerklärung",
   subtitle: null,
   metaDescription: "Welche Daten Orryana verarbeitet, wofür das nötig ist und welche Rechte du hast.",
@@ -151,7 +116,7 @@ const PRIVACY_POLICY: LegalPage = {
       "verantwortlich",
       "Verantwortlich",
       paragraph("Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der DSGVO ist:"),
-      details(NAME_DETAIL, ADDRESS_DETAIL, EMAIL_DETAIL),
+      details("name", "address", "email"),
     ),
     section(
       "hosting",
@@ -168,11 +133,7 @@ const PRIVACY_POLICY: LegalPage = {
       paragraph(
         "Das ist nötig, um die Website auszuliefern und sie stabil und sicher zu betreiben. Rechtsgrundlage ist unser berechtigtes Interesse daran (Art. 6 Abs. 1 lit. f DSGVO).",
       ),
-      details(
-        detail("Hosting-Anbieter", LEGAL_ENTITY.hostingProvider),
-        detail("Serverstandort", LEGAL_ENTITY.serverLocation),
-        detail("Speicherdauer der Logfiles", LEGAL_ENTITY.logRetention),
-      ),
+      details("hostingProvider", "serverLocation", "logRetention"),
       paragraph(
         "Schriftarten liefern wir von unserem eigenen Webspace aus. Dabei wird keine Verbindung zu Google Fonts aufgebaut.",
       ),
@@ -212,7 +173,7 @@ const PRIVACY_POLICY: LegalPage = {
         { text: "Datenschutzerklärung von Google", href: "https://policies.google.com/privacy?hl=de" },
         ".",
       ),
-      details(detail("Speicherdauer in Google Analytics", LEGAL_ENTITY.analyticsRetention)),
+      details("analyticsRetention"),
     ),
     section(
       "tiktok",
@@ -278,7 +239,7 @@ const PRIVACY_POLICY: LegalPage = {
   ],
 };
 
-export const LEGAL_PAGES: Record<LegalPageSlug, LegalPage> = {
+export const LEGAL_PAGES: Record<LegalPageSlug, LegalPageContent> = {
   impressum: IMPRINT,
   datenschutz: PRIVACY_POLICY,
 };

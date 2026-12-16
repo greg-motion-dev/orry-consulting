@@ -1,29 +1,34 @@
-import Image from "next/image";
 import Link from "next/link";
+import { HomeImage } from "@/components/home/HomeImage";
 import { NEWSLETTER_SPLIT_GRID_CLASS } from "@/components/home/home-layout";
 import { ArrowRightIcon } from "@/components/icons/Icons";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
 import { NEWSLETTER_SIGNUP_ENABLED } from "@/config/newsletter";
-import { NEWSLETTER_CONTENT } from "@/content/home";
+import type { NewsletterContent } from "@/content/home";
 
-export function NewsletterSection() {
-  const content = NEWSLETTER_CONTENT;
+interface NewsletterSectionProps {
+  content: NewsletterContent;
+}
+
+export function NewsletterSection({ content }: NewsletterSectionProps) {
   const isDisabled = !NEWSLETTER_SIGNUP_ENABLED;
 
   return (
     <section aria-labelledby="newsletter-heading" className={`${PAGE_CONTAINER_CLASS} py-16 lg:py-24`}>
       <div className={`grid overflow-hidden rounded-[2rem] bg-surface shadow-[0_30px_70px_-35px_rgb(17_24_28/0.35)] ring-1 ring-ink/5 ${NEWSLETTER_SPLIT_GRID_CLASS}`}>
         <div className="flex flex-col gap-6 p-6 sm:p-10 lg:p-14 xl:p-16">
-          <span className="self-start rounded-full border border-brand-cyan px-5 py-1.5 text-sm font-medium text-brand-cyan">
-            {content.badge}
-          </span>
+          {content.badge ? (
+            <span className="self-start rounded-full border border-brand-cyan px-5 py-1.5 text-sm font-medium text-brand-cyan">
+              {content.badge}
+            </span>
+          ) : null}
           <h2
             id="newsletter-heading"
             className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl xl:text-[2.75rem] 3xl:text-5xl"
           >
             {content.headline} <span className="text-brand-coral">{content.headlineHighlight}</span>
           </h2>
-          <p className="max-w-md text-lg leading-relaxed text-ink">{content.lead}</p>
+          {content.lead ? <p className="max-w-md text-lg leading-relaxed text-ink">{content.lead}</p> : null}
 
           <form
             aria-describedby="newsletter-legal"
@@ -72,10 +77,9 @@ export function NewsletterSection() {
         </div>
 
         <div className="relative flex items-center justify-center bg-surface-subtle p-8 sm:p-12">
-          <Image
-            src={content.illustration}
+          <HomeImage
+            source={content.illustration}
             alt=""
-            placeholder="blur"
             sizes="(min-width: 1024px) 40vw, 90vw"
             className="w-full max-w-md mix-blend-multiply [mask-image:radial-gradient(ellipse_closest-side,black_62%,transparent)]"
           />

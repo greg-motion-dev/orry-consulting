@@ -51,7 +51,7 @@ export function LegalPageLayout({ page }: LegalPageLayoutProps) {
               {page.hasNumberedSections ? `${index + 1}. ` : ""}
               {section.title}
             </h2>
-            <LegalBody value={section.body} />
+            <LegalBody value={section.body} legalEntity={page.legalEntity} />
           </section>
         ))}
       </article>

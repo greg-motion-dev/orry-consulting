@@ -2,11 +2,13 @@ import { ConsentGate } from "@/components/consent/ConsentGate";
 import { TikTokCreatorEmbed } from "@/components/home/TikTokCreatorEmbed";
 import { ArrowRightIcon, TikTokIcon } from "@/components/icons/Icons";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
-import { TIKTOK_CONTENT } from "@/content/home";
+import type { TikTokContent } from "@/content/home";
 
-export function TikTokSection() {
-  const content = TIKTOK_CONTENT;
+interface TikTokSectionProps {
+  content: TikTokContent;
+}
 
+export function TikTokSection({ content }: TikTokSectionProps) {
   return (
     <section aria-labelledby="tiktok-heading" className="bg-brand-cyan">
       <div
@@ -19,7 +21,9 @@ export function TikTokSection() {
           >
             {content.title}
           </h2>
-          <p className="max-w-md text-lg leading-relaxed text-white/85 3xl:text-xl">{content.intro}</p>
+          {content.intro ? (
+            <p className="max-w-md text-lg leading-relaxed text-white/85 3xl:text-xl">{content.intro}</p>
+          ) : null}
         </div>
 
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">

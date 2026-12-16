@@ -9,7 +9,7 @@ import type {
 import { ConsentServiceList } from "@/components/legal/ConsentServiceList";
 import { LegalDetails } from "@/components/legal/LegalDetails";
 import { PortableTextLink } from "@/components/portable-text/PortableTextLink";
-import type { ConsentServicesBlock, LegalBodyNode, LegalDetailsBlock } from "@/lib/legal/types";
+import type { ConsentServicesBlock, LegalBodyNode, LegalDetailsBlock, LegalEntity } from "@/lib/legal/types";
 
 const LEGAL_COMPONENTS: PortableTextComponents = {
   block: {
@@ -32,9 +32,6 @@ const LEGAL_COMPONENTS: PortableTextComponents = {
     link: PortableTextLink,
   },
   types: {
-    legalDetails: ({ value }: PortableTextTypeComponentProps<LegalDetailsBlock>) => (
-      <LegalDetails details={value.details} />
-    ),
     consentServices: ({ value }: PortableTextTypeComponentProps<ConsentServicesBlock>) => (
       <ConsentServiceList buttonLabel={value.buttonLabel} />
     ),
@@ -43,8 +40,18 @@ const LEGAL_COMPONENTS: PortableTextComponents = {
 
 interface LegalBodyProps {
   value: readonly LegalBodyNode[];
+  legalEntity: LegalEntity;
 }
 
-export function LegalBody({ value }: LegalBodyProps) {
-  return <PortableText value={[...value]} components={LEGAL_COMPONENTS} />;
+export function LegalBody({ value, legalEntity }: LegalBodyProps) {
+  const components: PortableTextComponents = {
+    ...LEGAL_COMPONENTS,
+    types: {
+      ...LEGAL_COMPONENTS.types,
+      legalDetails: ({ value: block }: PortableTextTypeComponentProps<LegalDetailsBlock>) => (
+        <LegalDetails details={block.details} legalEntity={legalEntity} />
+      ),
+    },
+  };
+  return <PortableText value={[...value]} components={components} />;
 }

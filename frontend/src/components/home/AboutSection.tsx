@@ -1,11 +1,10 @@
-import Image from "next/image";
 import type { ComponentType } from "react";
+import { HomeImage } from "@/components/home/HomeImage";
 import { ClockIcon, HeartIcon, StarIcon } from "@/components/icons/Icons";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
 import { GrowthCurveBackdrop } from "@/components/sections/GrowthCurveBackdrop";
 import { SectionHeading } from "@/components/sections/SectionHeading";
-import { ABOUT_CONTENT } from "@/content/home";
-import type { AboutPillarIcon } from "@/content/home";
+import type { AboutContent, AboutPillarIcon } from "@/content/home";
 
 const PILLAR_ICONS: Record<AboutPillarIcon, ComponentType<{ className?: string }>> = {
   heart: HeartIcon,
@@ -13,9 +12,11 @@ const PILLAR_ICONS: Record<AboutPillarIcon, ComponentType<{ className?: string }
   star: StarIcon,
 };
 
-export function AboutSection() {
-  const content = ABOUT_CONTENT;
+interface AboutSectionProps {
+  content: AboutContent;
+}
 
+export function AboutSection({ content }: AboutSectionProps) {
   return (
     <section
       id="ueber-mich"
@@ -28,7 +29,9 @@ export function AboutSection() {
       >
         <div className="flex flex-col gap-10 lg:gap-12">
           <SectionHeading id="about-heading" heading={content.heading}>
-            <p className="max-w-xl text-lg leading-relaxed text-ink sm:text-xl 3xl:text-2xl">{content.intro}</p>
+            {content.intro ? (
+              <p className="max-w-xl text-lg leading-relaxed text-ink sm:text-xl 3xl:text-2xl">{content.intro}</p>
+            ) : null}
           </SectionHeading>
           <ul className="flex max-w-xl flex-col gap-8">
             {content.pillars.map((pillar) => {
@@ -50,10 +53,10 @@ export function AboutSection() {
 
         <div className="mx-auto w-full max-w-[18rem] sm:max-w-sm lg:w-[22rem] lg:max-w-none xl:w-[27rem] 3xl:w-[34rem]">
           <div className="aspect-square overflow-hidden rounded-full border-[10px] border-brand-cyan shadow-[0_30px_80px_-30px_rgb(6_67_72/0.6)] sm:border-[12px]">
-            <Image
-              src={content.portrait}
+            <HomeImage
+              source={content.portrait}
               alt={content.portraitAlt}
-              placeholder="blur"
+              aspectRatio={1}
               sizes="(min-width: 2200px) 34rem, (min-width: 1280px) 27rem, (min-width: 640px) 24rem, 18rem"
               className="size-full object-cover"
             />

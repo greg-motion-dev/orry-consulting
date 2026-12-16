@@ -1,16 +1,18 @@
-import Image from "next/image";
 import Link from "next/link";
 import { HeroBadgeLink } from "@/components/home/HeroBadgeLink";
+import { HomeImage } from "@/components/home/HomeImage";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
 import { GrowthCurveBackdrop } from "@/components/sections/GrowthCurveBackdrop";
-import { HERO_CONTENT } from "@/content/home";
+import type { HeroContent } from "@/content/home";
 
 const CTA_BASE_CLASS =
   "inline-flex min-h-12 items-center justify-center rounded-full px-8 py-3 whitespace-nowrap text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan sm:min-h-16 sm:px-12 sm:text-lg lg:px-9 xl:px-12";
 
-export function HeroSection() {
-  const content = HERO_CONTENT;
+interface HeroSectionProps {
+  content: HeroContent;
+}
 
+export function HeroSection({ content }: HeroSectionProps) {
   return (
     <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden">
       <GrowthCurveBackdrop idPrefix="hero" className="h-[38%] sm:h-[50%] lg:h-[88%]" />
@@ -27,8 +29,12 @@ export function HeroSection() {
               <span className="text-brand-coral">{content.headlineHighlight}</span> {content.headlineEnd}
             </span>
           </h1>
-          <p className="font-heading text-xl font-semibold text-ink sm:text-2xl 3xl:text-3xl">{content.lead}</p>
-          <p className="max-w-xl leading-relaxed text-ink-muted 3xl:max-w-2xl 3xl:text-lg">{content.body}</p>
+          {content.lead ? (
+            <p className="font-heading text-xl font-semibold text-ink sm:text-2xl 3xl:text-3xl">{content.lead}</p>
+          ) : null}
+          {content.body ? (
+            <p className="max-w-xl leading-relaxed text-ink-muted 3xl:max-w-2xl 3xl:text-lg">{content.body}</p>
+          ) : null}
           <div className="mt-4 flex flex-col gap-4 sm:flex-row">
             <Link
               href={content.primaryCta.href}
@@ -36,12 +42,14 @@ export function HeroSection() {
             >
               {content.primaryCta.label}
             </Link>
-            <Link
-              href={content.secondaryCta.href}
-              className={`${CTA_BASE_CLASS} border-2 border-brand-cyan bg-surface/60 text-brand-cyan hover:bg-surface`}
-            >
-              {content.secondaryCta.label}
-            </Link>
+            {content.secondaryCta ? (
+              <Link
+                href={content.secondaryCta.href}
+                className={`${CTA_BASE_CLASS} border-2 border-brand-cyan bg-surface/60 text-brand-cyan hover:bg-surface`}
+              >
+                {content.secondaryCta.label}
+              </Link>
+            ) : null}
           </div>
         </div>
 
@@ -51,18 +59,17 @@ export function HeroSection() {
             className="absolute -inset-6 rounded-full bg-linear-to-br from-brand-cyan-light/35 to-brand-cyan-dark/25 blur-3xl"
           />
           <div className="relative aspect-square overflow-hidden rounded-full shadow-[0_30px_80px_-30px_rgb(6_67_72/0.55)]">
-            <Image
-              src={content.portrait}
+            <HomeImage
+              source={content.portrait}
               alt={content.portraitAlt}
-              placeholder="blur"
-              loading="eager"
-              fetchPriority="high"
+              aspectRatio={1}
+              eager
               sizes="(min-width: 2200px) 36rem, (min-width: 1536px) 30rem, (min-width: 1280px) 27rem, (min-width: 640px) 24rem, 17rem"
               className="size-full object-cover"
             />
           </div>
           {content.badges.map((badge) => (
-            <HeroBadgeLink key={badge.href} badge={badge} />
+            <HeroBadgeLink key={badge.position} badge={badge} />
           ))}
         </div>
       </div>
