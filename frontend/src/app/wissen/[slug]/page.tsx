@@ -19,6 +19,7 @@ import {
   getCategories,
   getStarterGuideContent,
 } from "@/lib/wissen/data";
+import { getSiteSettings } from "@/lib/site/data";
 import { buildCroppedImageUrl } from "@/sanity/lib/image";
 
 const OPEN_GRAPH_IMAGE_SIZE = { width: 1200, height: 630 } as const;
@@ -55,7 +56,11 @@ export default async function ArticlePage({ params }: PageProps<"/wissen/[slug]"
     notFound();
   }
 
-  const [categories, starterGuide] = await Promise.all([getCategories(), getStarterGuideContent()]);
+  const [categories, starterGuide, { nonAdviceDisclaimer }] = await Promise.all([
+    getCategories(),
+    getStarterGuideContent(),
+    getSiteSettings(),
+  ]);
   const category = categories.find((entry) => entry.id === article.categoryId);
   const titleText = articleTitleText(article);
 
@@ -128,6 +133,10 @@ export default async function ArticlePage({ params }: PageProps<"/wissen/[slug]"
         </aside>
 
         <ArticleBody value={article.body} />
+
+        <p className="border-t border-surface-subtle pt-6 text-sm leading-relaxed font-semibold text-ink">
+          {nonAdviceDisclaimer}
+        </p>
       </article>
 
       <div className="mx-auto w-full max-w-5xl">

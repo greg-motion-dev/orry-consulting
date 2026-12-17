@@ -6,12 +6,7 @@ import { GrowthTable } from "@/components/calculator/GrowthTable";
 import { LazyGrowthChart } from "@/components/calculator/LazyGrowthChart";
 import { NumberSliderField } from "@/components/calculator/NumberSliderField";
 import { PercentIcon, PiggyBankIcon } from "@/components/icons/Icons";
-import {
-  CALCULATOR_ASSUMPTIONS,
-  CALCULATOR_DISCLAIMER,
-  CALCULATOR_MODES,
-  MODE_FIELDS,
-} from "@/config/calculator";
+import { CALCULATOR_MODES, MODE_FIELDS } from "@/config/calculator";
 import type { CalculatorField, CalculatorMode, CalculatorValues } from "@/config/calculator";
 import { calculateCompoundInterest, calculateSavingsPlan } from "@/lib/calculations";
 import type { CompoundCalculationResult, SavingsPlanCalculationResult } from "@/lib/calculations";
@@ -119,6 +114,7 @@ interface CalculatorWorkspaceProps {
   onFieldChange: (field: CalculatorField, value: number) => void;
   modeSwitch: ReactNode;
   formAction: ReactNode;
+  notes: ReactNode;
   showTable: boolean;
 }
 
@@ -128,6 +124,7 @@ export function CalculatorWorkspace({
   onFieldChange,
   modeSwitch,
   formAction,
+  notes,
   showTable,
 }: CalculatorWorkspaceProps) {
   const { result, metrics, summary } = runCalculation(mode, values);
@@ -190,10 +187,7 @@ export function CalculatorWorkspace({
             />
           ) : null}
 
-          <div className="flex flex-col gap-1 text-xs leading-relaxed text-ink-muted">
-            <p className="font-semibold text-ink">{CALCULATOR_DISCLAIMER}</p>
-            <p>{CALCULATOR_ASSUMPTIONS}</p>
-          </div>
+          {notes}
         </div>
       </m.div>
     </div>

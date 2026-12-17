@@ -11,9 +11,10 @@ interface HomeCalculatorPanelProps {
   headingId: string;
   headingPrefix: string;
   intro: ReactNode;
+  notes: ReactNode;
 }
 
-export function HomeCalculatorPanel({ headingId, headingPrefix, intro }: HomeCalculatorPanelProps) {
+export function HomeCalculatorPanel({ headingId, headingPrefix, intro, notes }: HomeCalculatorPanelProps) {
   const [mode, setMode] = useState<CalculatorMode>("compound");
 
   return (
@@ -24,7 +25,7 @@ export function HomeCalculatorPanel({ headingId, headingPrefix, intro }: HomeCal
       >
         {intro}
       </SectionHeading>
-      <EmbeddedInterestCalculator mode={mode} onModeChange={setMode} />
+      <EmbeddedInterestCalculator mode={mode} onModeChange={setMode} notes={notes} />
     </>
   );
 }

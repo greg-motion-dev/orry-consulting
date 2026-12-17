@@ -11,8 +11,9 @@ import {
 } from "@/components/icons/Icons";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
 import { WaveDivider } from "@/components/layout/WaveDivider";
-import { FOOTER_COLUMNS, SITE_TAGLINE, SOCIAL_LINKS } from "@/config/navigation";
+import { FOOTER_COLUMNS } from "@/config/navigation";
 import type { SocialPlatform } from "@/config/navigation";
+import { getSiteSettings } from "@/lib/site/data";
 
 const SOCIAL_ICONS: Record<SocialPlatform, ComponentType<SVGProps<SVGSVGElement>>> = {
   tiktok: TikTokIcon,
@@ -31,7 +32,8 @@ function FooterChevron() {
   );
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { tagline, socialLinks } = await getSiteSettings();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -42,9 +44,9 @@ export function SiteFooter() {
           <div className="grid justify-items-center gap-12 text-center sm:grid-cols-2 sm:justify-items-start sm:text-left lg:grid-cols-4 lg:justify-items-stretch lg:gap-8 xl:gap-12">
             <div className="flex flex-col items-center gap-8 sm:items-start">
               <Logo tone="light" className="h-9 w-auto lg:h-11" />
-              <p className="max-w-xs text-lg leading-relaxed text-white/80">{SITE_TAGLINE}</p>
+              <p className="max-w-xs text-lg leading-relaxed text-white/80">{tagline}</p>
               <ul className="flex gap-4">
-                {SOCIAL_LINKS.map((social) => {
+                {socialLinks.map((social) => {
                   const Icon = SOCIAL_ICONS[social.platform];
                   return (
                     <li key={social.platform}>

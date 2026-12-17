@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { CalculatorNotes } from "@/components/calculator/CalculatorNotes";
 import { InterestCalculator, InterestCalculatorSkeleton } from "@/components/calculator/InterestCalculator";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
@@ -27,7 +28,7 @@ export function CalculatorPage({ mode, intro }: CalculatorPageProps) {
         <p className="text-lg leading-relaxed text-ink-muted">{intro}</p>
       </header>
       <Suspense fallback={<InterestCalculatorSkeleton />}>
-        <InterestCalculator mode={mode} />
+        <InterestCalculator mode={mode} notes={<CalculatorNotes />} />
       </Suspense>
     </div>
   );
