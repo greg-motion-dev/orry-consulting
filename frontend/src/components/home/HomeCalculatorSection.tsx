@@ -1,3 +1,4 @@
+import { CalculatorNotes } from "@/components/calculator/CalculatorNotes";
 import { HomeCalculatorPanel } from "@/components/home/HomeCalculatorPanel";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
 import type { HomeCalculatorContent } from "@/content/home";
@@ -21,6 +22,7 @@ export function HomeCalculatorSection({ content }: HomeCalculatorSectionProps) {
             {paragraph}
           </p>
         ))}
+        notes={<CalculatorNotes />}
       />
     </section>
   );

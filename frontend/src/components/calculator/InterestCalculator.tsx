@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import type { ReactNode } from "react";
 import {
   CALCULATOR_MODE_ORDER,
   CalculatorModeTabLabel,
@@ -20,9 +21,10 @@ import {
 
 interface InterestCalculatorProps {
   mode: CalculatorMode;
+  notes: ReactNode;
 }
 
-export function InterestCalculator({ mode }: InterestCalculatorProps) {
+export function InterestCalculator({ mode, notes }: InterestCalculatorProps) {
   const searchParams = useSearchParams();
   const searchKey = searchParams.toString();
   const [values, setValues] = useState<CalculatorValues>(() => readValuesFromSearchParams(searchParams));
@@ -41,6 +43,7 @@ export function InterestCalculator({ mode }: InterestCalculatorProps) {
       onFieldChange={handleFieldChange}
       modeSwitch={<CalculatorModeLinks activeMode={mode} values={values} />}
       formAction={<ShareLinkButton path={buildCalculatorHref(mode, values)} />}
+      notes={notes}
       showTable
     />
   );

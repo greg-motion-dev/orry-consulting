@@ -1199,3 +1199,17 @@ export type LEGAL_PAGE_QUERY_RESULT = {
     analyticsRetention?: string;
   } | null;
 };
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: SITE_SETTINGS_QUERY
+// Query: *[_type == "siteSettings" && _id == "siteSettings"][0] {  socialLinks,  tagline,  nonAdviceDisclaimer,  calculatorAssumptions}
+export type SITE_SETTINGS_QUERY_RESULT = {
+  socialLinks: {
+    tiktok?: string;
+    instagram?: string;
+    youtube?: string;
+  } | null;
+  tagline: string;
+  nonAdviceDisclaimer: string;
+  calculatorAssumptions: string;
+} | null;

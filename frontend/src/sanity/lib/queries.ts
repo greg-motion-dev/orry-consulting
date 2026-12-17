@@ -116,3 +116,10 @@ export const LEGAL_PAGE_QUERY = defineQuery(`{
   },
   "legalEntity": *[_type == "siteSettings" && _id == "siteSettings"][0].legalEntity
 }`);
+
+export const SITE_SETTINGS_QUERY = defineQuery(`*[_type == "siteSettings" && _id == "siteSettings"][0] {
+  socialLinks,
+  tagline,
+  nonAdviceDisclaimer,
+  calculatorAssumptions
+}`);

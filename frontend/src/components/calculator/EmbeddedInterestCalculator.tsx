@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import type { ReactNode } from "react";
 import {
   CALCULATOR_MODE_ORDER,
   CalculatorModeTabLabel,
@@ -17,9 +18,10 @@ import { buildCalculatorHref } from "@/lib/calculator/values";
 interface EmbeddedInterestCalculatorProps {
   mode: CalculatorMode;
   onModeChange: (mode: CalculatorMode) => void;
+  notes: ReactNode;
 }
 
-export function EmbeddedInterestCalculator({ mode, onModeChange }: EmbeddedInterestCalculatorProps) {
+export function EmbeddedInterestCalculator({ mode, onModeChange, notes }: EmbeddedInterestCalculatorProps) {
   const [values, setValues] = useState<CalculatorValues>(CALCULATOR_DEFAULTS);
   const handleFieldChange = createFieldChangeHandler(setValues);
 
@@ -54,6 +56,7 @@ export function EmbeddedInterestCalculator({ mode, onModeChange }: EmbeddedInter
           <ArrowRightIcon className="size-4" />
         </Link>
       }
+      notes={notes}
       showTable={false}
     />
   );
