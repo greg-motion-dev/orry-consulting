@@ -11,6 +11,7 @@ import {
   calculatorModeTabClass,
   createFieldChangeHandler,
 } from "@/components/calculator/CalculatorWorkspace";
+import { ScenarioPanel } from "@/components/calculator/ScenarioPanel";
 import { ShareLinkButton } from "@/components/calculator/ShareLinkButton";
 import type { CalculatorMode, CalculatorValues } from "@/config/calculator";
 import {
@@ -37,15 +38,18 @@ export function InterestCalculator({ mode, notes }: InterestCalculatorProps) {
   }
 
   return (
-    <CalculatorWorkspace
-      mode={mode}
-      values={values}
-      onFieldChange={handleFieldChange}
-      modeSwitch={<CalculatorModeLinks activeMode={mode} values={values} />}
-      formAction={<ShareLinkButton path={buildCalculatorHref(mode, values)} />}
-      notes={notes}
-      showTable
-    />
+    <>
+      <CalculatorWorkspace
+        mode={mode}
+        values={values}
+        onFieldChange={handleFieldChange}
+        modeSwitch={<CalculatorModeLinks activeMode={mode} values={values} />}
+        formAction={<ShareLinkButton path={buildCalculatorHref(mode, values)} />}
+        notes={notes}
+        showTable
+      />
+      <ScenarioPanel mode={mode} values={values} onLoad={setValues} />
+    </>
   );
 }
 

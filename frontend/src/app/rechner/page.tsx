@@ -3,22 +3,29 @@ import Link from "next/link";
 import { ChevronRightIcon } from "@/components/icons/Icons";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
-import { CALCULATOR_MODES } from "@/config/calculator";
+import { CALCULATOR_INFO } from "@/config/calculator";
 
 export const metadata: Metadata = {
   title: "Finanzrechner",
-  description: "Kostenlose Finanzrechner von Orryana: Zinseszinsrechner und Sparrechner für deinen Vermögensaufbau.",
+  description: "Kostenlose Finanzrechner von Orryana: Zinseszinsrechner, Sparrechner und Budgetrechner für deinen Vermögensaufbau.",
   alternates: { canonical: "/rechner" },
 };
 
 const CALCULATOR_CARDS = [
   {
-    mode: "compound",
+    title: CALCULATOR_INFO.compound.title,
+    href: CALCULATOR_INFO.compound.path,
     description: "Wie viel wird aus deiner monatlichen Sparrate? Sieh, wie Zinseszins dein Vermögen wachsen lässt.",
   },
   {
-    mode: "savingsGoal",
+    title: CALCULATOR_INFO.savingsGoal.title,
+    href: CALCULATOR_INFO.savingsGoal.path,
     description: "Wie viel musst du monatlich sparen, um dein Ziel zu erreichen? Rechne es in Sekunden aus.",
+  },
+  {
+    title: CALCULATOR_INFO.budget.title,
+    href: CALCULATOR_INFO.budget.path,
+    description: "Wie viel darf wohin? Teile dein monatliches Budget nach der 50/30/20-Regel auf.",
   },
 ] as const;
 
@@ -34,15 +41,15 @@ export default function CalculatorOverviewPage() {
           Unsere Rechner helfen dir, Sparpläne und Vermögensaufbau greifbar zu machen – ohne Fachchinesisch.
         </p>
       </header>
-      <ul className="grid gap-5 md:grid-cols-2">
+      <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {CALCULATOR_CARDS.map((card) => (
-          <li key={card.mode}>
+          <li key={card.href}>
             <Link
-              href={CALCULATOR_MODES[card.mode].path}
+              href={card.href}
               className="group flex h-full flex-col gap-3 rounded-3xl bg-surface p-6 shadow-sm ring-1 ring-ink/5 transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan sm:p-8"
             >
               <h2 className="flex items-center justify-between gap-4 text-2xl font-bold">
-                {CALCULATOR_MODES[card.mode].title}
+                {card.title}
                 <ChevronRightIcon className="size-6 shrink-0 text-brand-cyan transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
               </h2>
               <p className="leading-relaxed text-ink-muted">{card.description}</p>

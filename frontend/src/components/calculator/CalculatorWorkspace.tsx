@@ -1,13 +1,13 @@
 "use client";
 
 import * as m from "motion/react-m";
-import type { ComponentType, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { GrowthTable } from "@/components/calculator/GrowthTable";
 import { LazyGrowthChart } from "@/components/calculator/LazyGrowthChart";
 import { NumberSliderField } from "@/components/calculator/NumberSliderField";
-import { PercentIcon, PiggyBankIcon } from "@/components/icons/Icons";
-import { CALCULATOR_MODES, MODE_FIELDS } from "@/config/calculator";
-import type { CalculatorField, CalculatorMode, CalculatorValues } from "@/config/calculator";
+import { CALCULATOR_ICONS } from "@/components/calculator/calculator-icons";
+import { CALCULATOR_INFO, CALCULATOR_MODES, MODE_FIELDS } from "@/config/calculator";
+import type { CalculatorField, CalculatorKind, CalculatorMode, CalculatorValues } from "@/config/calculator";
 import { calculateCompoundInterest, calculateSavingsPlan } from "@/lib/calculations";
 import type { CompoundCalculationResult, SavingsPlanCalculationResult } from "@/lib/calculations";
 import { formatEuro, formatPercent } from "@/lib/format";
@@ -28,23 +28,18 @@ const METRIC_TONE_CLASS: Record<ResultMetric["tone"], string> = {
 
 export const CALCULATOR_MODE_ORDER: readonly CalculatorMode[] = ["compound", "savingsGoal"];
 
-export const CALCULATOR_MODE_ICONS: Record<CalculatorMode, ComponentType<{ className?: string }>> = {
-  compound: PercentIcon,
-  savingsGoal: PiggyBankIcon,
-};
-
 export function calculatorModeTabClass(isActive: boolean): string {
-  return `inline-flex min-h-10 items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan ${
+  return `inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold sm:gap-2 sm:px-5 sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan ${
     isActive ? "bg-brand-cyan text-white shadow-sm" : "text-ink-muted hover:bg-surface hover:text-brand-cyan"
   }`;
 }
 
-export function CalculatorModeTabLabel({ mode }: { mode: CalculatorMode }) {
-  const Icon = CALCULATOR_MODE_ICONS[mode];
+export function CalculatorModeTabLabel({ mode }: { mode: CalculatorKind }) {
+  const Icon = CALCULATOR_ICONS[mode];
   return (
     <>
       <Icon className="size-4" />
-      {CALCULATOR_MODES[mode].tabLabel}
+      {CALCULATOR_INFO[mode].tabLabel}
     </>
   );
 }
