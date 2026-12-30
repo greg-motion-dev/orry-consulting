@@ -17,7 +17,10 @@ interface ResultMetric {
   label: string;
   value: string;
   tone: "primary" | "default" | "gain" | "muted";
+  hint?: string;
 }
+
+const REAL_BALANCE_HINT = "Nach Inflation, in heutigen Euro";
 
 const METRIC_TONE_CLASS: Record<ResultMetric["tone"], string> = {
   primary: "text-brand-cyan",
@@ -57,7 +60,7 @@ function buildCompoundMetrics(result: CompoundCalculationResult): ResultMetric[]
     { id: "final", label: "Endkapital", value: formatEuro(result.finalBalance), tone: "primary" },
     { id: "deposits", label: "Eingezahlt", value: formatEuro(result.totalDeposits), tone: "default" },
     { id: "interest", label: "Zinserträge", value: `+ ${formatEuro(result.totalInterest)}`, tone: "gain" },
-    { id: "real", label: "Kaufkraft heute", value: formatEuro(result.realFinalBalance), tone: "muted" },
+    { id: "real", label: "Kaufkraft heute", value: formatEuro(result.realFinalBalance), tone: "muted", hint: REAL_BALANCE_HINT },
   ];
 }
 
@@ -71,7 +74,7 @@ function buildSavingsMetrics(result: SavingsPlanCalculationResult): ResultMetric
     },
     { id: "deposits", label: "Eingezahlt", value: formatEuro(result.totalDeposits), tone: "default" },
     { id: "interest", label: "Zinserträge", value: `+ ${formatEuro(result.totalInterest)}`, tone: "gain" },
-    { id: "real", label: "Kaufkraft heute", value: formatEuro(result.realFinalBalance), tone: "muted" },
+    { id: "real", label: "Kaufkraft heute", value: formatEuro(result.realFinalBalance), tone: "muted", hint: REAL_BALANCE_HINT },
   ];
 }
 
@@ -147,20 +150,28 @@ export function CalculatorWorkspace({
         </form>
 
         <div className="flex min-w-0 flex-col gap-5">
-          <dl aria-live="polite" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-            {metrics.map((metric) => (
-              <div
-                key={metric.id}
-                className="flex flex-col justify-between gap-2 rounded-2xl border border-surface-subtle p-4"
-              >
-                <dt className="text-xs font-medium text-ink-muted">{metric.label}</dt>
-                <dd
-                  className={`text-lg font-bold tracking-tight tabular-nums sm:text-xl ${METRIC_TONE_CLASS[metric.tone]}`}
+          <dl aria-live="polite" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {metrics.map((metric) => {
+              const isLead = metric.tone === "primary";
+              return (
+                <div
+                  key={metric.id}
+                  className={`flex flex-col gap-1 rounded-2xl border border-surface-subtle ${
+                    isLead ? "col-span-2 p-5 sm:col-span-3" : "p-4 max-sm:last:col-span-2"
+                  }`}
                 >
-                  {metric.value}
-                </dd>
-              </div>
-            ))}
+                  <dt className={`font-medium text-ink-muted ${isLead ? "text-sm" : "text-xs"}`}>{metric.label}</dt>
+                  <dd
+                    className={`font-semibold tabular-nums ${
+                      isLead ? "text-3xl tracking-tight sm:text-4xl" : "text-lg sm:text-xl"
+                    } ${METRIC_TONE_CLASS[metric.tone]}`}
+                  >
+                    {metric.value}
+                  </dd>
+                  {metric.hint ? <dd className="text-xs text-ink-muted">{metric.hint}</dd> : null}
+                </div>
+              );
+            })}
           </dl>
 
           <p className="rounded-2xl border border-surface-subtle p-4 text-sm leading-relaxed text-ink-muted">
