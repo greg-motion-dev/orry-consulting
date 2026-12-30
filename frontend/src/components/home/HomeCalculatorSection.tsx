@@ -23,6 +23,7 @@ export function HomeCalculatorSection({ content }: HomeCalculatorSectionProps) {
           </p>
         ))}
         notes={<CalculatorNotes />}
+        budgetNotes={<CalculatorNotes showAssumptions={false} />}
       />
     </section>
   );

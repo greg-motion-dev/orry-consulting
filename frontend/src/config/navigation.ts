@@ -1,4 +1,5 @@
-import { CALCULATOR_MODES } from "@/config/calculator";
+import { CALCULATOR_INFO } from "@/config/calculator";
+import type { CalculatorKind } from "@/config/calculator";
 
 export interface NavLink {
   label: string;
@@ -7,6 +8,7 @@ export interface NavLink {
 
 export interface NavSubLink extends NavLink {
   description: string;
+  icon: CalculatorKind;
 }
 
 export interface MainNavLink extends NavLink {
@@ -37,14 +39,22 @@ export const MAIN_NAV_LINKS: readonly MainNavLink[] = [
     href: "/rechner",
     children: [
       {
-        label: CALCULATOR_MODES.compound.title,
-        href: CALCULATOR_MODES.compound.path,
+        label: CALCULATOR_INFO.compound.title,
+        href: CALCULATOR_INFO.compound.path,
+        icon: "compound",
         description: "So wächst dein Vermögen mit Zinseszins",
       },
       {
-        label: CALCULATOR_MODES.savingsGoal.title,
-        href: CALCULATOR_MODES.savingsGoal.path,
+        label: CALCULATOR_INFO.savingsGoal.title,
+        href: CALCULATOR_INFO.savingsGoal.path,
+        icon: "savingsGoal",
         description: "So viel musst du für dein Ziel sparen",
+      },
+      {
+        label: CALCULATOR_INFO.budget.title,
+        href: CALCULATOR_INFO.budget.path,
+        icon: "budget",
+        description: "So teilst du dein Budget auf",
       },
     ],
   },

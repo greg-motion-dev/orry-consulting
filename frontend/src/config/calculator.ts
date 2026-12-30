@@ -149,6 +149,17 @@ export const CALCULATOR_MODES: Record<CalculatorMode, CalculatorModeInfo> = {
   },
 };
 
+export type CalculatorKind = CalculatorMode | "budget";
+
+export const CALCULATOR_INFO: Record<CalculatorKind, CalculatorModeInfo> = {
+  ...CALCULATOR_MODES,
+  budget: {
+    tabLabel: "Budget",
+    title: "Budgetrechner",
+    path: "/rechner/budgetrechner",
+  },
+};
+
 export const CALCULATOR_DISCLAIMER =
   "Keine Anlageberatung — alle Berechnungen dienen ausschließlich zu Informations- und Bildungszwecken.";
 

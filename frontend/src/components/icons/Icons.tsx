@@ -100,6 +100,16 @@ export function StarIcon(props: IconProps) {
   );
 }
 
+export function WalletIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M17.5 7.5V5.75c0-.7-.55-1.25-1.25-1.25H5.75a2 2 0 0 0 0 4" />
+      <path d="M3.75 6.5v11.25c0 1.1.9 2 2 2h13c.7 0 1.25-.55 1.25-1.25V9.75c0-.7-.55-1.25-1.25-1.25H5.75" />
+      <path d="M20 12h-3.25a1.75 1.75 0 0 0 0 3.5H20" />
+    </StrokeIcon>
+  );
+}
+
 export function PercentIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>

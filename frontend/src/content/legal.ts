@@ -152,7 +152,7 @@ const PRIVACY_POLICY: LegalPageContent = {
       "cookies",
       "Cookies und lokale Speicherung",
       paragraph(
-        "Technisch notwendige Speicherungen nutzen wir auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG. Deine Cookie-Auswahl speichern wir in deinem Browser, um deine Entscheidung zu beachten (Art. 6 Abs. 1 lit. f DSGVO).",
+        "Technisch notwendige Speicherungen nutzen wir auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG. Deine Cookie-Auswahl speichern wir in deinem Browser, um deine Entscheidung zu beachten (Art. 6 Abs. 1 lit. f DSGVO). Wenn du im Zinseszins- oder Sparrechner ein Szenario speicherst, legen wir es ebenfalls nur in deinem Browser ab. Es wird nicht an uns übertragen, und du kannst es jederzeit im Rechner löschen.",
       ),
       paragraph(
         "Alle anderen Dienste laden wir erst, wenn du eingewilligt hast (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Du kannst deine Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Diese Dienste sind vorgesehen:",

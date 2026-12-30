@@ -3,13 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { ReactNode } from "react";
-import {
-  CALCULATOR_MODE_ORDER,
-  CalculatorModeTabLabel,
-  CalculatorWorkspace,
-  calculatorModeTabClass,
-  createFieldChangeHandler,
-} from "@/components/calculator/CalculatorWorkspace";
+import { CalculatorWorkspace, createFieldChangeHandler } from "@/components/calculator/CalculatorWorkspace";
 import { ArrowRightIcon } from "@/components/icons/Icons";
 import { CALCULATOR_DEFAULTS } from "@/config/calculator";
 import type { CalculatorMode, CalculatorValues } from "@/config/calculator";
@@ -17,11 +11,11 @@ import { buildCalculatorHref } from "@/lib/calculator/values";
 
 interface EmbeddedInterestCalculatorProps {
   mode: CalculatorMode;
-  onModeChange: (mode: CalculatorMode) => void;
+  modeSwitch: ReactNode;
   notes: ReactNode;
 }
 
-export function EmbeddedInterestCalculator({ mode, onModeChange, notes }: EmbeddedInterestCalculatorProps) {
+export function EmbeddedInterestCalculator({ mode, modeSwitch, notes }: EmbeddedInterestCalculatorProps) {
   const [values, setValues] = useState<CalculatorValues>(CALCULATOR_DEFAULTS);
   const handleFieldChange = createFieldChangeHandler(setValues);
 
@@ -30,23 +24,7 @@ export function EmbeddedInterestCalculator({ mode, onModeChange, notes }: Embedd
       mode={mode}
       values={values}
       onFieldChange={handleFieldChange}
-      modeSwitch={
-        <div role="group" aria-label="Rechner wählen" className="flex justify-center">
-          <div className="flex gap-1 rounded-full bg-surface-subtle p-1">
-            {CALCULATOR_MODE_ORDER.map((option) => (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={option === mode}
-                onClick={() => onModeChange(option)}
-                className={calculatorModeTabClass(option === mode)}
-              >
-                <CalculatorModeTabLabel mode={option} />
-              </button>
-            ))}
-          </div>
-        </div>
-      }
+      modeSwitch={modeSwitch}
       formAction={
         <Link
           href={buildCalculatorHref(mode, values)}
