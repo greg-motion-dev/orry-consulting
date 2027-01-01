@@ -1,18 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import type { ReactNode } from "react";
-import {
-  CALCULATOR_MODE_ORDER,
-  CalculatorModeTabLabel,
-  CalculatorWorkspace,
-  calculatorModeTabClass,
-  createFieldChangeHandler,
-} from "@/components/calculator/CalculatorWorkspace";
+import { CalculatorTabNav } from "@/components/calculator/CalculatorTabNav";
+import { CalculatorWorkspace, createFieldChangeHandler } from "@/components/calculator/CalculatorWorkspace";
 import { ScenarioPanel } from "@/components/calculator/ScenarioPanel";
 import { ShareLinkButton } from "@/components/calculator/ShareLinkButton";
+import { CALCULATOR_INFO } from "@/config/calculator";
 import type { CalculatorMode, CalculatorValues } from "@/config/calculator";
 import {
   buildCalculatorHref,
@@ -43,42 +38,22 @@ export function InterestCalculator({ mode, notes }: InterestCalculatorProps) {
         mode={mode}
         values={values}
         onFieldChange={handleFieldChange}
-        modeSwitch={<CalculatorModeLinks activeMode={mode} values={values} />}
+        modeSwitch={
+          <CalculatorTabNav
+            active={mode}
+            hrefs={{
+              compound: buildModeSwitchHref("compound", values),
+              savingsGoal: buildModeSwitchHref("savingsGoal", values),
+              budget: CALCULATOR_INFO.budget.path,
+            }}
+          />
+        }
         formAction={<ShareLinkButton path={buildCalculatorHref(mode, values)} />}
         notes={notes}
         showTable
       />
       <ScenarioPanel mode={mode} values={values} onLoad={setValues} />
     </>
-  );
-}
-
-interface CalculatorModeLinksProps {
-  activeMode: CalculatorMode;
-  values: CalculatorValues;
-}
-
-function CalculatorModeLinks({ activeMode, values }: CalculatorModeLinksProps) {
-  return (
-    <nav aria-label="Rechner wählen" className="flex justify-center">
-      <ul className="flex gap-1 rounded-full bg-surface-subtle p-1">
-        {CALCULATOR_MODE_ORDER.map((mode) => {
-          const isActive = mode === activeMode;
-          return (
-            <li key={mode}>
-              <Link
-                href={buildModeSwitchHref(mode, values)}
-                scroll={false}
-                {...(isActive ? { "aria-current": "page" as const } : {})}
-                className={calculatorModeTabClass(isActive)}
-              >
-                <CalculatorModeTabLabel mode={mode} />
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
   );
 }
 

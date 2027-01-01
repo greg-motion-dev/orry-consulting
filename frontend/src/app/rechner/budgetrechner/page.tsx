@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { BudgetCalculator } from "@/components/budget-calculator/BudgetCalculator";
+import { CalculatorGlossary } from "@/components/calculator/CalculatorGlossary";
+import { CalculatorTabNav } from "@/components/calculator/CalculatorTabNav";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PAGE_CONTAINER_CLASS } from "@/components/layout/page-container";
 import { CALCULATOR_INFO } from "@/config/calculator";
@@ -33,10 +35,21 @@ export default async function BudgetCalculatorPage() {
           und 20 % zum Sparen und Investieren. Gib dein Budget ein und sieh sofort, wie viel in jeden Topf passt.
         </p>
       </header>
-      <BudgetCalculator />
+      <div className="flex flex-col gap-6">
+        <CalculatorTabNav
+          active="budget"
+          hrefs={{
+            compound: CALCULATOR_INFO.compound.path,
+            savingsGoal: CALCULATOR_INFO.savingsGoal.path,
+            budget: CALCULATOR_INFO.budget.path,
+          }}
+        />
+        <BudgetCalculator />
+      </div>
       <p className="mx-auto max-w-xl text-center text-xs leading-relaxed font-semibold text-ink">
         {nonAdviceDisclaimer}
       </p>
+      <CalculatorGlossary kind="budget" />
     </div>
   );
 }

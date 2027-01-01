@@ -2,21 +2,42 @@
 
 import { useId, useState } from "react";
 import type { ChangeEvent, KeyboardEvent } from "react";
+import { useTermInfo } from "@/components/calculator/useTermInfo";
+import type { GlossaryTermId } from "@/config/calculator-glossary";
 import { calculateBudgetSplit } from "@/lib/calculations";
 import type { BudgetSplit } from "@/lib/calculations";
 import { formatEuro } from "@/lib/format";
 
 interface BudgetCategory {
   key: keyof BudgetSplit;
+  termId: GlossaryTermId;
   label: string;
   share: string;
 }
 
 const BUDGET_CATEGORIES: readonly BudgetCategory[] = [
-  { key: "needs", label: "Fixkosten", share: "50 %" },
-  { key: "wants", label: "Wünsche", share: "30 %" },
-  { key: "savings", label: "Ersparnisse", share: "20 %" },
+  { key: "needs", termId: "budgetNeeds", label: "Fixkosten", share: "50 %" },
+  { key: "wants", termId: "budgetWants", label: "Wünsche", share: "30 %" },
+  { key: "savings", termId: "budgetSavings", label: "Ersparnisse", share: "20 %" },
 ];
+
+function BudgetCategoryRow({ category, amount }: { category: BudgetCategory; amount: number }) {
+  const termInfo = useTermInfo(category.termId, "pt-2");
+
+  return (
+    <div className="rounded-xl bg-surface-subtle px-4 py-3">
+      <div className="flex items-center justify-between gap-4">
+        <dt className="flex items-center gap-1">
+          {category.label}
+          <span className="ml-1 text-sm text-ink-muted">{category.share}</span>
+          {termInfo.button}
+        </dt>
+        <dd className="font-semibold tabular-nums">{formatEuro(amount)}</dd>
+      </div>
+      <dd>{termInfo.definition}</dd>
+    </div>
+  );
+}
 
 const BLOCKED_KEYS = new Set(["-", "Minus", "e", "E", "+"]);
 
@@ -54,16 +75,7 @@ export function BudgetCalculator() {
       />
       <dl aria-live="polite" className="mt-6 grid gap-3">
         {BUDGET_CATEGORIES.map((category) => (
-          <div
-            key={category.key}
-            className="flex items-baseline justify-between rounded-xl bg-surface-subtle px-4 py-3"
-          >
-            <dt>
-              {category.label}
-              <span className="ml-2 text-sm text-ink-muted">{category.share}</span>
-            </dt>
-            <dd className="font-semibold tabular-nums">{formatEuro(split[category.key])}</dd>
-          </div>
+          <BudgetCategoryRow key={category.key} category={category} amount={split[category.key]} />
         ))}
       </dl>
     </div>
