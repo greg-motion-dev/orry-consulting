@@ -6,14 +6,16 @@ import { GrowthTable } from "@/components/calculator/GrowthTable";
 import { LazyGrowthChart } from "@/components/calculator/LazyGrowthChart";
 import { NumberSliderField } from "@/components/calculator/NumberSliderField";
 import { CALCULATOR_ICONS } from "@/components/calculator/calculator-icons";
+import { useTermInfo } from "@/components/calculator/useTermInfo";
 import { CALCULATOR_INFO, CALCULATOR_MODES, MODE_FIELDS } from "@/config/calculator";
 import type { CalculatorField, CalculatorKind, CalculatorMode, CalculatorValues } from "@/config/calculator";
+import type { GlossaryTermId } from "@/config/calculator-glossary";
 import { calculateCompoundInterest, calculateSavingsPlan } from "@/lib/calculations";
 import type { CompoundCalculationResult, SavingsPlanCalculationResult } from "@/lib/calculations";
 import { formatEuro, formatPercent } from "@/lib/format";
 
 interface ResultMetric {
-  id: string;
+  termId: GlossaryTermId;
   label: string;
   value: string;
   tone: "primary" | "default" | "gain" | "muted";
@@ -28,8 +30,6 @@ const METRIC_TONE_CLASS: Record<ResultMetric["tone"], string> = {
   gain: "text-brand-cyan-dark",
   muted: "text-ink-muted",
 };
-
-export const CALCULATOR_MODE_ORDER: readonly CalculatorMode[] = ["compound", "savingsGoal"];
 
 export function calculatorModeTabClass(isActive: boolean): string {
   return `inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold sm:gap-2 sm:px-5 sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan ${
@@ -47,6 +47,33 @@ export function CalculatorModeTabLabel({ mode }: { mode: CalculatorKind }) {
   );
 }
 
+function ResultMetricCard({ metric }: { metric: ResultMetric }) {
+  const isLead = metric.tone === "primary";
+  const termInfo = useTermInfo(metric.termId);
+
+  return (
+    <div
+      className={`flex flex-col gap-1 rounded-2xl border border-surface-subtle ${
+        isLead ? "col-span-2 p-5 sm:col-span-3" : "p-4 max-sm:last:col-span-2"
+      }`}
+    >
+      <dt className={`flex items-center gap-1 font-medium text-ink-muted ${isLead ? "text-sm" : "text-xs"}`}>
+        {metric.label}
+        {termInfo.button}
+      </dt>
+      <dd
+        className={`font-semibold tabular-nums ${
+          isLead ? "text-3xl tracking-tight sm:text-4xl" : "text-lg sm:text-xl"
+        } ${METRIC_TONE_CLASS[metric.tone]}`}
+      >
+        {metric.value}
+      </dd>
+      {metric.hint ? <dd className="text-xs text-ink-muted">{metric.hint}</dd> : null}
+      <dd>{termInfo.definition}</dd>
+    </div>
+  );
+}
+
 function formatYearsDuration(years: number): string {
   return years === 1 ? "1 Jahr" : `${years} Jahre`;
 }
@@ -57,24 +84,24 @@ function formatYearsDative(years: number): string {
 
 function buildCompoundMetrics(result: CompoundCalculationResult): ResultMetric[] {
   return [
-    { id: "final", label: "Endkapital", value: formatEuro(result.finalBalance), tone: "primary" },
-    { id: "deposits", label: "Eingezahlt", value: formatEuro(result.totalDeposits), tone: "default" },
-    { id: "interest", label: "Zinserträge", value: `+ ${formatEuro(result.totalInterest)}`, tone: "gain" },
-    { id: "real", label: "Kaufkraft heute", value: formatEuro(result.realFinalBalance), tone: "muted", hint: REAL_BALANCE_HINT },
+    { termId: "finalBalance", label: "Endkapital", value: formatEuro(result.finalBalance), tone: "primary" },
+    { termId: "totalDeposits", label: "Eingezahlt", value: formatEuro(result.totalDeposits), tone: "default" },
+    { termId: "totalInterest", label: "Zinserträge", value: `+ ${formatEuro(result.totalInterest)}`, tone: "gain" },
+    { termId: "realBalance", label: "Kaufkraft heute", value: formatEuro(result.realFinalBalance), tone: "muted", hint: REAL_BALANCE_HINT },
   ];
 }
 
 function buildSavingsMetrics(result: SavingsPlanCalculationResult): ResultMetric[] {
   return [
     {
-      id: "rate",
+      termId: "requiredContribution",
       label: "Benötigte Sparrate / Monat",
       value: formatEuro(result.requiredMonthlyContribution),
       tone: "primary",
     },
-    { id: "deposits", label: "Eingezahlt", value: formatEuro(result.totalDeposits), tone: "default" },
-    { id: "interest", label: "Zinserträge", value: `+ ${formatEuro(result.totalInterest)}`, tone: "gain" },
-    { id: "real", label: "Kaufkraft heute", value: formatEuro(result.realFinalBalance), tone: "muted", hint: REAL_BALANCE_HINT },
+    { termId: "totalDeposits", label: "Eingezahlt", value: formatEuro(result.totalDeposits), tone: "default" },
+    { termId: "totalInterest", label: "Zinserträge", value: `+ ${formatEuro(result.totalInterest)}`, tone: "gain" },
+    { termId: "realBalance", label: "Kaufkraft heute", value: formatEuro(result.realFinalBalance), tone: "muted", hint: REAL_BALANCE_HINT },
   ];
 }
 
@@ -151,27 +178,9 @@ export function CalculatorWorkspace({
 
         <div className="flex min-w-0 flex-col gap-5">
           <dl aria-live="polite" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {metrics.map((metric) => {
-              const isLead = metric.tone === "primary";
-              return (
-                <div
-                  key={metric.id}
-                  className={`flex flex-col gap-1 rounded-2xl border border-surface-subtle ${
-                    isLead ? "col-span-2 p-5 sm:col-span-3" : "p-4 max-sm:last:col-span-2"
-                  }`}
-                >
-                  <dt className={`font-medium text-ink-muted ${isLead ? "text-sm" : "text-xs"}`}>{metric.label}</dt>
-                  <dd
-                    className={`font-semibold tabular-nums ${
-                      isLead ? "text-3xl tracking-tight sm:text-4xl" : "text-lg sm:text-xl"
-                    } ${METRIC_TONE_CLASS[metric.tone]}`}
-                  >
-                    {metric.value}
-                  </dd>
-                  {metric.hint ? <dd className="text-xs text-ink-muted">{metric.hint}</dd> : null}
-                </div>
-              );
-            })}
+            {metrics.map((metric) => (
+              <ResultMetricCard key={metric.termId} metric={metric} />
+            ))}
           </dl>
 
           <p className="rounded-2xl border border-surface-subtle p-4 text-sm leading-relaxed text-ink-muted">

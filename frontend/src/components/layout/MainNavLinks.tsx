@@ -210,7 +210,7 @@ function NavDropdownItem({ link, subLinks, pathname }: NavDropdownItemProps) {
                     <Link
                       href={subLink.href}
                       {...currentPageProps(isActivePath(pathname, subLink.href))}
-                      className={`flex items-start gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-surface-subtle aria-[current=page]:bg-surface-subtle ${FOCUS_RING_CLASS}`}
+                      className={`flex items-center gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-surface-subtle aria-[current=page]:bg-surface-subtle ${FOCUS_RING_CLASS}`}
                     >
                       <span
                         aria-hidden="true"

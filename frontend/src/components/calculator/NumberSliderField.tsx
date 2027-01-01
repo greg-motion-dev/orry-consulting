@@ -1,7 +1,13 @@
 "use client";
 
 import { useId, useState } from "react";
-import type { ChangeEvent, CSSProperties, FocusEvent, KeyboardEvent } from "react";
+import type {
+  ChangeEvent,
+  CSSProperties,
+  FocusEvent,
+  KeyboardEvent,
+} from "react";
+import { useTermInfo } from "@/components/calculator/useTermInfo";
 import { CALCULATOR_FIELDS } from "@/config/calculator";
 import type { CalculatorField } from "@/config/calculator";
 import { clampFieldValue } from "@/lib/calculator/values";
@@ -13,20 +19,30 @@ interface NumberSliderFieldProps {
   onChange: (field: CalculatorField, value: number) => void;
 }
 
-function formatValueText(value: number, unit: string, fractionDigits: number): string {
+function formatValueText(
+  value: number,
+  unit: string,
+  fractionDigits: number,
+): string {
   return `${formatNumber(value, fractionDigits)} ${unit}`;
 }
 
-export function NumberSliderField({ field, value, onChange }: NumberSliderFieldProps) {
+export function NumberSliderField({
+  field,
+  value,
+  onChange,
+}: NumberSliderFieldProps) {
   const config = CALCULATOR_FIELDS[field];
   const baseId = useId();
   const inputId = `${baseId}-input`;
   const hintId = `${baseId}-hint`;
   const [draft, setDraft] = useState<string | null>(null);
+  const termInfo = useTermInfo(field, "pt-2");
 
   const displayValue = draft ?? formatNumber(value, config.fractionDigits);
   const sliderValue = Math.min(value, config.sliderMax);
-  const fillPercent = ((sliderValue - config.min) / (config.sliderMax - config.min)) * 100;
+  const fillPercent =
+    ((sliderValue - config.min) / (config.sliderMax - config.min)) * 100;
 
   function commit(rawText: string) {
     const parsed = parseGermanNumber(rawText);
@@ -65,37 +81,46 @@ export function NumberSliderField({ field, value, onChange }: NumberSliderFieldP
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex flex-col">
-          <label htmlFor={inputId} className="font-medium text-ink">
-            {config.label}
-          </label>
-          {config.hint ? (
-            <span id={hintId} className="text-xs text-ink-muted">
-              {config.hint}
+      <div>
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col">
+            <span className="text-balance">
+              <label htmlFor={inputId} className="mr-1 font-medium text-ink">
+                {config.label}
+              </label>
+              {termInfo.button}
             </span>
-          ) : null}
+            {config.hint ? (
+              <span id={hintId} className="text-xs text-ink-muted">
+                {config.hint}
+              </span>
+            ) : null}
+          </div>
+          <div className="relative flex shrink-0 items-center">
+            <input
+              id={inputId}
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              value={displayValue}
+              onChange={handleTextChange}
+              onFocus={handleTextFocus}
+              onBlur={handleTextBlur}
+              onKeyDown={handleTextKeyDown}
+              {...(config.hint ? { "aria-describedby": hintId } : {})}
+              className={`w-32 rounded-xl border-2 border-ink-muted/70 bg-surface py-2 pl-3 text-right font-medium tabular-nums text-ink transition-colors hover:border-brand-cyan focus:border-brand-cyan focus:outline-none focus-visible:ring-3 focus-visible:ring-brand-cyan/25 ${
+                config.unit === "Jahre" ? "pr-14" : "pr-8"
+              }`}
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3 text-sm text-ink-muted"
+            >
+              {config.unit}
+            </span>
+          </div>
         </div>
-        <div className="relative flex shrink-0 items-center">
-          <input
-            id={inputId}
-            type="text"
-            inputMode="decimal"
-            autoComplete="off"
-            value={displayValue}
-            onChange={handleTextChange}
-            onFocus={handleTextFocus}
-            onBlur={handleTextBlur}
-            onKeyDown={handleTextKeyDown}
-            {...(config.hint ? { "aria-describedby": hintId } : {})}
-            className={`w-32 rounded-xl border-2 border-ink-muted/70 bg-surface py-2 pl-3 text-right font-medium tabular-nums text-ink transition-colors hover:border-brand-cyan focus:border-brand-cyan focus:outline-none focus-visible:ring-3 focus-visible:ring-brand-cyan/25 ${
-              config.unit === "Jahre" ? "pr-14" : "pr-8"
-            }`}
-          />
-          <span aria-hidden="true" className="pointer-events-none absolute right-3 text-sm text-ink-muted">
-            {config.unit}
-          </span>
-        </div>
+        {termInfo.definition}
       </div>
       <input
         type="range"
@@ -105,7 +130,11 @@ export function NumberSliderField({ field, value, onChange }: NumberSliderFieldP
         value={sliderValue}
         onChange={handleSliderChange}
         aria-label={config.label}
-        aria-valuetext={formatValueText(value, config.unit, config.fractionDigits)}
+        aria-valuetext={formatValueText(
+          value,
+          config.unit,
+          config.fractionDigits,
+        )}
         style={{ "--fill": `${fillPercent}%` } as CSSProperties}
         className="calculator-range"
       />
